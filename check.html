@@ -45,7 +45,6 @@ function links() {
   const add = (n, d, href) => { const e = document.createElement(href ? "a" : "div"); e.textContent = n; const s = document.createElement("small"); s.textContent = d; e.append(s); if (href) { e.href = href; e.target = "_blank"; e.rel = "noopener"; } else e.className = "off"; box.append(e); return e; };
   const plan = L && L.planKey ? new URL("timetable.html#k=" + L.planKey, SITE).href : "";
   add("타임테이블(안)", plan ? "해당부서와 함께 고치는 페이지" : "화면 열쇠를 넣으면 열립니다", plan);
-  if (plan) { const b = document.createElement("button"); b.textContent = "타임테이블 링크 복사"; const s = document.createElement("small"); s.textContent = "해당부서에 보내는 수정용 링크"; b.append(s); b.onclick = async () => { try { await navigator.clipboard.writeText(plan); s.textContent = "복사했습니다"; } catch (e) { prompt("아래 주소를 복사해 주세요", plan); } setTimeout(() => s.textContent = "해당부서에 보내는 수정용 링크", 2000); }; box.append(b); }
   if (L && L.sheet) add("RM 업무지원 워크숍 시트", "명단, 현황, 응답", L.sheet);
   add("사전 설문 응답 대시보드", L ? "업무지원과 RM(설계사) 응답 현황" : "화면 열쇠를 넣으면 열립니다", L ? new URL("dashboard.html", SITE).href : "");
   add("사전 설문 · 업무지원", "준비 중 · 1/4(월) 시작"); add("사전 설문 · RM(설계사)", "준비 중"); add("진행 화면", "준비 중"); add("조별 사진 · 한줄다짐 · 만족도", "준비 중");
