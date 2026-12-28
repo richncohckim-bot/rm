@@ -1,0 +1,943 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RP 주임단 워크숍 사전 설문</title>
+<meta name="robots" content="noindex">
+
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+.trial{background:#1E1E1E;color:#FFC65C;text-align:center;font-size:14px;font-weight:600;padding:8px 12px}
+.names{display:grid;gap:6px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}.names p{margin:0;font-weight:500}.names div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px}.names input::placeholder{color:#77736A}
+
+/* Layout: 한 열 설문지(680px) — 상단 고정 진행 막대, 섹션 단위 카드 없이 구분선으로 흐름 유지 */
+:root{
+  --bg:#F4F4F3; --surface:#FFFFFF; --fg:#1E1E1E; --muted:#5E5E58; --line:#E0E0DD;
+  --accent:#FFA500; --accent-ink:#965800; --accent-soft:#FFF2D9; --danger:#C2410C;
+  --font:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#151515; --surface:#1F1F1F; --fg:#ECECEC; --muted:#B3B3AD; --line:#343434;
+  --accent:#FFA500; --accent-ink:#FFBA3D; --accent-soft:#3A2905; --danger:#FB923C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#151515; --surface:#1F1F1F; --fg:#ECECEC; --muted:#B3B3AD; --line:#343434;
+  --accent:#FFA500; --accent-ink:#FFBA3D; --accent-soft:#3A2905; --danger:#FB923C; color-scheme:dark}
+
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:680px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* 상단바 */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
+.top svg{height:18px;width:auto;flex:none}
+.top .name{font-size:13px;color:var(--muted);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .count{font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.bar{height:3px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+
+/* 머리말 */
+header.intro{padding-block:36px 8px}
+.eyebrow{font-size:12px;letter-spacing:.08em;color:var(--accent-ink);font-weight:600}
+h1{font-size:26px;line-height:1.3;margin:6px 0 14px;text-wrap:balance;font-weight:700}
+.lead{color:var(--muted);margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{font-size:12px;padding:3px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent-ink);font-weight:500}
+
+.tabs{display:flex;gap:4px;margin-top:24px;border-bottom:1px solid var(--line)}
+.tabs button{all:unset;cursor:pointer;padding:10px 14px;font-size:14px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--fg);border-color:var(--accent);font-weight:600}
+.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.notice{margin-top:20px;padding:12px 14px;border-radius:8px;background:var(--accent-soft);color:var(--fg);font-size:14px}
+.notice b{color:var(--accent-ink)}
+
+/* 섹션·문항 */
+section.sec{padding-block:28px 4px;border-top:1px solid var(--line);margin-top:28px}
+section.sec:first-of-type{border-top:0;margin-top:8px}
+.sec h2{font-size:13px;letter-spacing:.06em;color:var(--muted);font-weight:600;margin:0 0 4px}
+.q{padding-block:18px;display:grid;gap:12px}
+.q-head{display:flex;gap:10px;align-items:baseline}
+.q-no{flex:none;font-weight:700;color:var(--accent-ink);font-variant-numeric:tabular-nums;min-width:2.2em}
+.q-label{font-weight:600;font-size:16px;line-height:1.5}
+.q-label .req{color:var(--danger);margin-left:3px}
+.q-hint{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
+.q.err .q-label{color:var(--danger)}
+.q .errmsg{font-size:13px;color:var(--danger);padding-left:calc(2.2em + 10px)}
+.body{padding-left:calc(2.2em + 10px);display:grid;gap:8px;min-width:0}
+
+.opt{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+.opt input{accent-color:var(--accent);width:18px;height:18px;margin:0;flex:none}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.opt:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:1px}
+.opts{display:grid;gap:6px}
+.opt-txt{display:grid;gap:1px;min-width:0}
+.opt-txt>span{font-weight:500}
+.opt-desc{font-size:13px;color:var(--muted);line-height:1.45}
+.opts.cols{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.grp{display:grid;gap:6px}
+.grp-name{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.04em;margin-top:6px}
+.etc{margin-top:4px}
+
+textarea,input[type=text]{width:100%;box-sizing:border-box;font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+textarea{min-height:92px;resize:vertical}
+textarea:focus,input[type=text]:focus{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}
+
+/* 5점 척도 */
+.scale-row{display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.scale-row.miss{border-color:var(--danger)}
+.scale-row p{margin:0;font-weight:500}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.scale label{display:grid;place-items:center;gap:2px;padding:8px 2px;border:1px solid var(--line);border-radius:6px;cursor:pointer;text-align:center;font-size:12px;line-height:1.25;color:var(--muted)}
+.scale label b{font-size:15px;color:var(--fg);font-variant-numeric:tabular-nums}
+.scale input{position:absolute;opacity:0;pointer-events:none}
+.scale label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#1E1E1E}
+.scale label:has(input:checked) b{color:#1E1E1E}
+.scale label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:1px}
+
+.submit{padding-block:28px 56px;display:grid;gap:10px}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:14px 20px;border-radius:8px;background:var(--accent);color:#1E1E1E;font-weight:700;font-size:16px}
+.btn:hover{filter:brightness(.95)}
+.btn:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--fg);font-weight:600;font-size:14px;padding:10px 14px}
+.submit .status{font-size:14px;color:var(--muted);text-align:center;min-height:1.4em}
+.submit .status.bad{color:var(--danger);font-weight:600;background:var(--accent-soft);border-radius:8px;padding:10px 12px}
+.submit .status:empty{display:none}
+
+.done{padding-block:64px;text-align:center;display:grid;gap:12px;justify-items:center}
+.done .mark{width:56px;height:56px;border-radius:50%;background:var(--accent);display:grid;place-items:center}
+.done h2{font-size:22px;margin:0}
+.done p{color:var(--muted);margin:0;max-width:44ch}
+
+/* 결과 */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;padding-block:24px 8px}
+.stat{padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.stat span{font-size:12px;color:var(--muted)}
+.stat strong{display:block;font-size:26px;font-variant-numeric:tabular-nums;line-height:1.2;margin-top:4px}
+.r-tools{display:flex;justify-content:flex-end;gap:8px;align-items:center;flex-wrap:wrap}
+.r-tools .note{font-size:13px;color:var(--muted);margin-right:auto}
+.bars{display:grid;gap:6px}
+.brow{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:14px}
+.brow .lbl{min-width:0}
+.brow .track{height:6px;background:var(--line);border-radius:3px;margin-top:4px;overflow:hidden}
+.brow .track i{display:block;height:100%;background:var(--accent)}
+.brow .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px}
+.brow .n b{color:var(--fg)}
+.texts{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.texts li{padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:8px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.empty{color:var(--muted);font-size:14px;padding:24px 0}
+.avg b{font-variant-numeric:tabular-nums}
+
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+@media (max-width:420px){.body,.q .errmsg{padding-left:0}h1{font-size:22px}.scale label{font-size:11px}}
+</style>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+[hidden]{display:none!important}
+.opt-txt{display:grid;gap:1px;min-width:0}
+.opt-txt>span{font-weight:500}
+.opt-desc{font-size:13px;color:var(--muted);line-height:1.45}
+footer{padding-block:0 40px;color:var(--muted);font-size:12px;text-align:center}
+section.sec{border-top:0;margin-top:8px;padding-top:20px}
+.step-head{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
+.step-no{font-size:12px;font-weight:700;color:var(--accent-ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sec .step-head h2{margin:0;font-size:19px;color:var(--fg);letter-spacing:0;font-weight:700}
+.stepnav{display:grid;grid-template-columns:1fr 2fr;gap:8px}
+.stepnav:has(#prevBtn[hidden]){grid-template-columns:1fr}
+.stepnav .btn.ghost{font-size:16px;padding:14px 20px}
+/* ---------- 가독성 개선 ---------- */
+body{font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word}
+header.intro{padding-block:28px 4px}
+.lead{color:var(--muted);font-size:15.5px}
+section.sec{display:grid;gap:14px;padding-top:24px}
+.step-head{flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:2px}
+.step-no{font-size:13px;padding:2px 10px;border-radius:99px;background:var(--accent-soft)}
+.sec .step-head h2{font-size:22px;line-height:1.35}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 18px;gap:14px}
+.q.err{border-color:var(--danger)}
+.q-head{flex-direction:column;align-items:flex-start;gap:8px}
+.q-no{min-width:0;font-size:13px;padding:1px 9px;border-radius:99px;background:var(--bg);color:var(--accent-ink);line-height:1.6}
+.q-no::before{content:"Q"}
+.q.ok .q-no{background:var(--accent);color:#1E1E1E}
+.q.ok .q-no::after{content:" ✓"}
+.q-label{font-size:17px;line-height:1.55}
+.q-hint{font-size:14px;margin-top:4px}
+.body{padding-left:0}
+.q .errmsg{padding-left:0;font-weight:600}
+.opt{background:var(--bg);padding:12px 14px;min-height:48px}
+.opt:has(input:checked){background:var(--accent-soft)}
+.opt-desc{font-size:13.5px}
+textarea{background:var(--bg);min-height:104px;line-height:1.6}
+input[type=text]{background:var(--bg)}
+.scale-legend{position:sticky;top:calc(env(safe-area-inset-top,0px) + 47px);z-index:2;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 0;background:var(--surface);border-bottom:1px solid var(--line);font-size:13px;font-weight:600;color:var(--muted)}
+.scale-legend span{white-space:nowrap}
+.scale-legend span:nth-child(1){grid-column:1;justify-self:start}
+.scale-legend span:nth-child(2){grid-column:3;justify-self:center}
+.scale-legend span:nth-child(3){grid-column:5;justify-self:end}
+.scale-row{background:transparent;border:0;border-radius:0;padding:14px 0 4px;gap:10px}
+.scale-row + .scale-row{border-top:1px solid var(--line);padding-top:16px}
+.scale-row.miss{border-color:var(--line);background:transparent}
+.scale-row.miss p{color:var(--danger)}
+.scale-row p{font-size:16px;line-height:1.5}
+.scale{gap:6px}
+.scale label{min-height:48px;padding:6px 2px;background:var(--bg)}
+.scale label b{font-size:18px}
+.scale .sc-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (min-width:560px){.scale .sc-t{position:static;width:auto;height:auto;overflow:visible;clip:auto;font-size:12.5px}}
+.submit{position:sticky;bottom:0;z-index:4;padding-block:24px calc(14px + env(safe-area-inset-bottom,0px));margin-top:6px;background:linear-gradient(to bottom,transparent,var(--bg) 22px)}
+footer{padding-block:28px 40px}
+@media (max-width:420px){h1{font-size:23px}.q{padding:18px 16px}}
+
+/* ---------- 가로 배치(길이 줄이기) ---------- */
+.opts{display:grid;gap:8px}
+.opt{padding:10px 12px;gap:9px;min-height:44px;font-size:15.5px;line-height:1.45}
+.opt input{width:17px;height:17px}
+.opt-txt{display:block}
+.opt-txt .opt-name{font-weight:600}
+.opt-txt .opt-desc{font-weight:400;font-size:14px;color:var(--muted)}
+.opt.excl{grid-column:1/-1}
+@media (min-width:900px){.wrap{max-width:820px}}
+/* ---------- 단계 이동 바 ---------- */
+.stepper{display:flex;align-items:center;margin:22px 0 0;padding:2px}
+.stepper button{all:unset;box-sizing:border-box;cursor:pointer;flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;background:var(--surface);border:1.5px solid var(--line);color:var(--muted)}
+.stepper button:hover{border-color:var(--accent)}
+.stepper button:disabled{opacity:.4;cursor:not-allowed;border-style:dashed}
+.stepper button:disabled:hover{border-color:var(--line)}
+.stepper button.fin{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+.stepper button[aria-current="step"]{background:var(--accent);border-color:var(--accent);color:#1E1E1E;box-shadow:0 0 0 4px var(--accent-soft)}
+.stepper button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.stepper .sline{flex:1;min-width:8px;height:2px;background:var(--line)}
+.stepper .sline.fin{background:var(--accent)}
+.stepper-hint{font-size:13px;color:var(--muted);margin:8px 0 0}
+@media (max-width:420px){.stepper button{width:30px;height:30px;font-size:13px}}
+textarea{min-height:88px}
+@media (min-width:600px){
+  .scale-row{grid-template-columns:minmax(0,1fr) 300px;align-items:center;column-gap:20px;padding-block:10px}
+  .scale-row + .scale-row{padding-top:10px}
+  .scale-legend{width:300px;justify-self:end}
+  .scale label{min-height:42px}
+  .scale .sc-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="wrap">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="21.05 6.60 496.07 85.24" role="img" aria-label="GoodRich"><g fill="#FFA500"><path d="M 384.77 26.36 C 390.29 26.36 394.65 21.99 394.65 16.48 C 394.65 10.96 390.29 6.6 384.77 6.6 C 379.26 6.6 374.89 10.96 374.89 16.48 C 374.89 21.99 379.26 26.36 384.77 26.36 "/><path d="M 75.96 46.11 L 58.5 46.11 L 58.5 58.75 L 73.9 58.75 C 79.88 58.75 81.25 60.82 81.25 64.73 C 81.25 70.7 74.82 77.82 61.49 77.82 C 46.33 77.82 37.14 65.64 37.14 51.86 C 37.14 37.38 47.02 25.9 61.49 25.9 C 69.3 25.9 75.28 28.66 81.94 34.17 L 91.59 24.06 C 84.47 16.71 73.44 11.88 61.49 11.88 C 37.83 11.88 21.05 30.03 21.05 51.86 C 21.05 76.45 39.66 91.84 61.49 91.84 C 80.33 91.84 95.5 79.89 95.5 62.43 C 95.5 50.48 87.68 46.11 75.96 46.11 "/><path d="M 377.65 89.31 L 392.12 89.31 L 392.12 32.56 L 377.65 32.56 Z M 377.65 89.31 "/><path d="M 431.64 43.13 C 439.23 43.13 442.9 47.04 445.43 49.79 L 455.08 41.07 C 449.79 33.94 441.75 29.57 431.64 29.57 C 413.26 29.57 400.86 42.67 400.86 59.9 C 400.86 77.14 413.26 90 431.64 90 C 441.52 90 450.25 85.63 455.08 79.2 L 446.12 69.78 C 443.13 72.77 437.62 76.45 431.64 76.45 C 422.68 76.45 415.56 69.78 415.56 59.9 C 415.56 50.02 422.68 43.13 431.64 43.13 "/><path d="M 491.84 30.95 C 487.25 30.95 480.58 32.56 476.45 36.23 L 476.45 10.04 L 462.2 10.04 L 462.2 89.31 L 476.68 89.31 L 476.68 57.6 C 476.68 49.1 482.42 44.74 489.54 44.74 C 496.66 44.74 502.41 49.56 502.41 57.6 L 502.41 89.31 L 517.12 89.31 L 517.12 57.6 C 516.88 42.67 508.38 30.95 491.84 30.95 "/><path d="M 322.73 37.38 C 322.73 28.43 329.4 23.14 337.21 23.14 C 345.25 23.14 351.68 28.66 351.68 37.38 C 351.68 45.66 345.02 51.63 337.21 51.63 C 329.17 51.63 322.73 45.66 322.73 37.38 M 365.93 37.38 C 365.93 21.07 353.75 9.81 337.21 9.81 C 321.82 9.81 308.49 19.92 308.49 38.3 L 308.49 89.31 L 322.96 89.31 L 322.96 60.82 L 350.77 89.31 L 369.61 89.31 L 344.33 63.35 C 357.2 60.59 365.93 49.56 365.93 37.38 "/><path d="M 198.89 78.97 C 189.47 78.97 182.12 70.7 182.12 61.51 C 182.12 52.32 189.24 44.28 198.89 44.28 C 209.0 44.28 215.89 52.32 215.89 61.51 C 215.89 70.7 209.0 78.97 198.89 78.97 M 198.89 31.64 C 181.66 31.64 167.88 44.28 167.88 61.51 C 167.88 78.51 181.2 91.61 198.89 91.61 C 216.81 91.61 230.14 78.97 230.14 61.51 C 230.14 44.28 216.58 31.64 198.89 31.64 "/><path d="M 265.52 78.97 C 256.56 78.97 248.98 71.16 248.98 61.28 C 248.98 51.86 256.56 44.28 265.52 44.28 C 276.09 44.28 282.75 52.55 282.75 61.51 C 282.75 70.24 276.32 78.97 265.52 78.97 M 282.75 36.92 C 278.16 33.48 271.5 31.64 265.52 31.64 C 248.75 31.64 234.73 44.28 234.73 61.28 C 234.73 78.97 248.52 91.61 265.52 91.61 C 284.13 91.61 296.77 79.66 296.77 59.67 L 296.77 10.04 L 282.75 10.04 Z M 282.75 36.92 "/><path d="M 132.03 78.97 C 122.61 78.97 115.26 70.7 115.26 61.51 C 115.26 52.32 122.38 44.28 132.03 44.28 C 142.14 44.28 149.03 52.32 149.03 61.51 C 149.03 70.7 142.14 78.97 132.03 78.97 M 132.03 31.64 C 114.8 31.64 101.01 44.28 101.01 61.51 C 101.01 78.51 114.34 91.61 132.03 91.61 C 149.95 91.61 163.28 78.97 163.28 61.51 C 163.28 44.28 149.72 31.64 132.03 31.64 "/></g></svg>
+    <span class="name">RM업무지원그룹 워크숍 사전 설문</span>
+    <span class="count" id="progText">필수 0 / 0</span>
+  </div>
+  <div class="bar"><i id="progBar"></i></div>
+</div>
+
+<main class="wrap">
+  <header class="intro">
+    <div class="eyebrow">GoodRich · 사전 설문</div>
+    <h1>RM업무지원그룹 워크숍 사전 설문</h1>
+    <p class="lead">워크숍을 앞두고 현장의 고민과 서로에 대한 생각을 듣고자 합니다. 응답은 익명으로 처리되며, 결과는 워크숍 조별 활동 자료로 활용됩니다. 동료 이름 문항은 포상 자료로, 근무 여건 문항은 HR 참고용으로만 활용됩니다.</p>
+    <div class="meta"><span class="chip">약 14분 소요</span><span class="chip">익명 응답</span><span class="chip">같은 기기에서 수정 가능</span></div>
+    <div class="notice" id="notice" hidden></div>
+  </header>
+
+  <nav class="stepper" id="stepper" aria-label="설문 단계"></nav>
+  <p class="stepper-hint" id="stepperHint">번호를 누르면 해당 단계로 이동합니다 · 앞 단계의 필수 문항을 마치면 다음 번호가 열립니다</p>
+  <form id="form" novalidate></form>
+  <div id="done" class="done" hidden>
+    <div class="mark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1E1E1E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h2>응답이 제출되었습니다</h2>
+    <p>소중한 의견 감사합니다. 1월 워크숍에서 뵙겠습니다.</p>
+    <button class="btn ghost" id="editAgain" type="button">응답 수정하기</button>
+  </div>
+</main>
+<footer>문의 : 굿리치 전략HR팀 김현철 차장 02-6410-7245</footer>
+
+<script>
+/* ▼▼▼ Apps Script 웹 앱 URL을 따옴표 안에 붙여 넣으세요 ▼▼▼ */
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbya78xr_AXvFy2mKXPf6yAVi3-n8LW-wgY7LV3lXlD-2U7Ht-eLkCKQ-r1UlhYhmvkwPw/exec";
+/* ▲▲▲ ------------------------------------------------ ▲▲▲ */
+
+const SECTIONS = [
+ {
+  "title": "기본 정보",
+  "items": [
+   {
+    "id": "q1",
+    "no": "1",
+    "label": "근속기간",
+    "req": true,
+    "type": "radio",
+    "options": [
+     "1년 미만",
+     "1년 이상 3년 미만",
+     "3년 이상 5년 미만",
+     "5년 이상 10년 미만",
+     "10년 이상"
+    ]
+   },
+   {
+    "id": "q2",
+    "no": "2",
+    "label": "소속 본부",
+    "req": true,
+    "type": "radio",
+    "options": [
+     "본부 목록을 받으면 여기에 들어갑니다"
+    ]
+   },
+   {
+    "id": "q3",
+    "no": "3",
+    "label": "담당하는 설계사 수",
+    "req": true,
+    "type": "radio",
+    "options": [
+     "30명 미만",
+     "30명 이상 60명 미만",
+     "60명 이상 100명 미만",
+     "100명 이상"
+    ]
+   }
+  ]
+ },
+ {
+  "title": "업무 현황",
+  "items": [
+   {
+    "id": "q4",
+    "no": "4",
+    "label": "시간을 가장 많이 쓰는 업무를 골라주세요",
+    "req": true,
+    "type": "check",
+    "max": 3,
+    "other": true,
+    "hint": "최대 3개",
+    "desc": {
+     "신계약": "청약 접수, 서류 확인, 심사 지원, 계약 성립",
+     "보유계약": "유지·수금 관리, 유지율 관리",
+     "계약 변경": "배서, 제지급 접수 지원",
+     "설계사 문의": "설계사 문의 응대, 처리 결과 안내",
+     "민원 대응": "고객 불만·민원 대응",
+     "대외 협의": "보험사·본사 협의",
+     "공통": "공통 업무, 공지 전달"
+    },
+    "groups": [
+     {
+      "name": "",
+      "options": [
+       "신계약",
+       "보유계약",
+       "계약 변경",
+       "설계사 문의",
+       "민원 대응",
+       "대외 협의",
+       "공통"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "q5",
+    "no": "5",
+    "label": "우리가 결정할 수 없는 일(보험사 규정, 심사 결과, 전산 장애 등)로 설계사의 불만을 받는 빈도",
+    "req": true,
+    "type": "radio",
+    "options": [
+     "거의 없음",
+     "월 1~2회",
+     "주 1~2회",
+     "거의 매일"
+    ]
+   },
+   {
+    "id": "q6",
+    "no": "6",
+    "label": "반복적이거나 비효율적이라고 느끼는 업무를 적어주세요",
+    "req": false,
+    "type": "text"
+   },
+   {
+    "id": "q7",
+    "no": "7",
+    "label": "주 평균 초과근무 시간",
+    "req": true,
+    "type": "radio",
+    "options": [
+     "없음",
+     "3시간 미만",
+     "3시간 이상 5시간 미만",
+     "5시간 이상"
+    ]
+   }
+  ]
+ },
+ {
+  "title": "현황 진단",
+  "items": [
+   {
+    "id": "q8",
+    "no": "8",
+    "label": "아래 항목에 얼마나 동의하시나요?",
+    "req": true,
+    "type": "grid",
+    "cols": [
+     "전혀 아니다",
+     "아니다",
+     "보통",
+     "그렇다",
+     "매우 그렇다"
+    ],
+    "rows": [
+     "내 역할과 업무 범위가 명확하다",
+     "업무 기준이 본부마다 일관되게 적용된다",
+     "담당 설계사와의 관계가 신뢰를 바탕으로 하고 있다",
+     "내가 결정할 수 없는 일로 설계사와 부딪히는 일이 잦다",
+     "다른 담당자·본부와 이어지는 업무에서 책임 소재가 분명하다",
+     "어려운 상황에서 동료에게 도움을 청할 수 있다",
+     "다른 본부 동료의 업무 상황을 잘 알고 있다",
+     "내 업무가 설계사와 고객에게 주는 영향을 체감한다",
+     "나는 우리 그룹의 구성원이라는 소속감을 느낀다"
+    ]
+   }
+  ]
+ },
+ {
+  "title": "역할에서 오는 고민",
+  "items": [
+   {
+    "id": "q9",
+    "no": "9",
+    "label": "가장 자주 겪는 고민을 골라주세요",
+    "req": true,
+    "type": "check",
+    "max": 2,
+    "other": true,
+    "hint": "최대 2개",
+    "groups": [
+     {
+      "name": "",
+      "options": [
+       "내가 결정하지 않은 결과(심사 거절, 보완 요청 등)를 전달해야 할 때",
+       "보험사 전산 장애나 처리 지연에 대한 불만을 대신 받을 때",
+       "마감이나 특정 시기에 업무가 몰릴 때",
+       "다른 담당자·본부에 걸친 업무에서 책임이 애매할 때",
+       "이미 안내한 내용을 반복해서 문의받을 때",
+       "고객 불만이 설계사를 거쳐 감정적으로 전달될 때",
+       "혼자 판단해야 하는데 물어볼 사람이 없을 때",
+       "휴가·결원으로 업무 공백이 생겼는데 대신할 사람이 없을 때"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "q10",
+    "no": "10",
+    "label": "그 고민이 실제로 있었던 사례를 적어주세요",
+    "req": true,
+    "type": "text"
+   },
+   {
+    "id": "q11",
+    "no": "11",
+    "label": "그때 가장 힘이 되었던 것은 무엇인가요? (동료, 선배, 기준, 설계사의 한마디 등)",
+    "req": false,
+    "type": "text"
+   }
+  ]
+ },
+ {
+  "title": "함께 일하기",
+  "items": [
+   {
+    "id": "q12",
+    "no": "12",
+    "label": "지난 1년 동안 다른 본부 동료에게 도움을 요청하거나 받은 횟수",
+    "req": false,
+    "type": "radio",
+    "options": [
+     "없음",
+     "1~2회",
+     "3~5회",
+     "6회 이상"
+    ]
+   },
+   {
+    "id": "q13",
+    "no": "13",
+    "label": "동료에게 도움받아 고마웠던 순간을 적어주세요",
+    "req": false,
+    "type": "text"
+   },
+   {
+    "id": "q14",
+    "no": "14",
+    "label": "다른 사람들은 잘 모르지만 내가 책임지고 있는 일을 적어주세요",
+    "req": false,
+    "type": "text"
+   },
+   {
+    "id": "q15",
+    "no": "15",
+    "label": "아래 질문에 떠오르는 동료가 있다면 이름을 적어주세요",
+    "req": false,
+    "type": "names",
+    "rows": [
+     "업무를 하다 막힐 때, 가장 먼저 물어보고 싶은 동료는 누구인가요?",
+     "함께 있으면 분위기가 밝아지고 힘이 나는 동료는 누구인가요?",
+     "영업 조직(설계사·관리자)과 가장 원활하게 소통하며, 지원을 가장 잘한다고 생각하는 동료는 누구인가요?",
+     "놓치기 쉬운 부분이나 실수를 꼼꼼하게 잡아 주는 동료는 누구인가요?"
+    ],
+    "hint": "적어 주신 이름은 포상 자료로 활용됩니다 · 본인 제외 · 질문마다 1명 · 떠오르는 사람이 없으면 비워 두셔도 됩니다"
+   }
+  ]
+ },
+ {
+  "title": "근무 여건",
+  "items": [
+   {
+    "id": "q16",
+    "no": "16",
+    "label": "근무 여건에 얼마나 동의하시나요?",
+    "req": false,
+    "type": "grid",
+    "cols": [
+     "전혀 아니다",
+     "아니다",
+     "보통",
+     "그렇다",
+     "매우 그렇다"
+    ],
+    "rows": [
+     "맡은 업무의 양과 책임에 비해 급여 수준이 적정하다",
+     "급여 체계(기본급·수당 등)의 기준을 이해하고 있다",
+     "직급·승진 체계가 명확하다",
+     "현재 복지 제도에 만족한다",
+     "연차 휴가를 필요할 때 사용할 수 있다"
+    ],
+    "hr": true,
+    "hint": "HR 참고용입니다"
+   },
+   {
+    "id": "q17",
+    "no": "17",
+    "label": "가장 필요하다고 생각하는 지원",
+    "req": false,
+    "type": "check",
+    "max": 2,
+    "other": true,
+    "hint": "HR 참고용입니다 · 최대 2개",
+    "groups": [
+     {
+      "name": "",
+      "options": [
+       "건강검진·의료비",
+       "자기계발·교육비",
+       "휴가·휴식 지원",
+       "경조·생활 지원",
+       "식대·교통비",
+       "업무 공백 시 대체 인력 지원"
+      ]
+     }
+    ],
+    "hr": true
+   },
+   {
+    "id": "q18",
+    "no": "18",
+    "label": "처우·복지와 관련해 개선이 필요한 점",
+    "req": false,
+    "type": "text",
+    "hr": true,
+    "hint": "HR 참고용입니다"
+   }
+  ]
+ },
+ {
+  "title": "AI 활용",
+  "items": [
+   {
+    "id": "q19",
+    "no": "19",
+    "label": "생성형 AI(ChatGPT, Claude 등) 업무 활용 수준",
+    "req": true,
+    "type": "radio",
+    "options": [
+     "써본 적 없음",
+     "개인적으로만 사용",
+     "가끔 업무에 활용",
+     "자주 업무에 활용"
+    ]
+   },
+   {
+    "id": "q20",
+    "no": "20",
+    "label": "AI로 도움받고 싶은 업무가 있다면 적어주세요",
+    "req": false,
+    "type": "text"
+   },
+   {
+    "id": "q21",
+    "no": "21",
+    "label": "동료에게 공유할 만한 업무 노하우나 AI 활용 사례가 있나요? (있다면 간단히 소개해 주세요)",
+    "req": false,
+    "type": "radio",
+    "options": [
+     "있음",
+     "없음"
+    ],
+    "more": "있음"
+   }
+  ]
+ },
+ {
+  "title": "설계사와의 협업",
+  "items": [
+   {
+    "id": "q22",
+    "no": "22",
+    "label": "설계사와의 협업에 대해 얼마나 동의하시나요?",
+    "req": true,
+    "type": "grid",
+    "cols": [
+     "전혀 아니다",
+     "아니다",
+     "보통",
+     "그렇다",
+     "매우 그렇다"
+    ],
+    "rows": [
+     "설계사와 협업이 원활하다",
+     "설계사는 내 역할과 업무 범위를 잘 이해한다",
+     "나는 설계사의 영업 상황을 잘 이해한다",
+     "설계사는 보험사 규정·심사·전산처럼 내가 결정할 수 없는 부분이 있다는 것을 이해한다",
+     "나는 처리 지연이나 보완 사유를 설계사에게 충분히 설명한다",
+     "서로 존중하는 태도로 소통한다"
+    ]
+   },
+   {
+    "id": "q23",
+    "no": "23",
+    "label": "설계사와 협업할 때 내가 가장 어렵다고 느끼는 점",
+    "req": true,
+    "type": "check",
+    "max": 3,
+    "other": true,
+    "hint": "최대 3개",
+    "groups": [
+     {
+      "name": "",
+      "options": [
+       "서류·정보 누락으로 다시 주고받는 일",
+       "촉박한 요청·마감 일정",
+       "진행 상황·처리 결과 공유 부족",
+       "보완·지연 사유를 잘 모름(설명 부족)",
+       "보험사·전산 사유의 지연",
+       "같은 내용의 반복 문의·안내",
+       "연락·응답 지연",
+       "누구에게 물어야 할지 모름(책임 소재)",
+       "기준·안내가 사람마다 다름",
+       "감정적 대립·태도"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "q24",
+    "no": "24",
+    "label": "설계사에게 가장 바라는 점 1가지",
+    "req": true,
+    "type": "text"
+   },
+   {
+    "id": "q25",
+    "no": "25",
+    "label": "설계사가 잘하고 있다고 느끼는 점, 고마웠던 점",
+    "req": false,
+    "type": "text"
+   }
+  ]
+ },
+ {
+  "title": "워크숍 기대",
+  "items": [
+   {
+    "id": "q26",
+    "no": "26",
+    "label": "이번 워크숍에 바라는 점",
+    "req": false,
+    "type": "text"
+   }
+  ]
+ }
+];
+const ITEMS = SECTIONS.flatMap(s => s.items);
+const REQ = ITEMS.filter(q => q.req);
+const ETC = "기타";
+const TRIAL = true;   // 시험용: 제출해도 저장하지 않음. 1/4 시작 전에 false로 바꿈
+const KEY = "rm-survey-2027-support" + (TRIAL ? "-trial" : "");
+const FORM = "support";
+const $ = s => document.querySelector(s);
+const form = $("#form");
+let step = 0;
+let visited = new Set();
+try{ visited = new Set(JSON.parse(store("visited") || "[]")); }catch(e){}
+
+/* ---------- 브라우저 저장(같은 기기에서 수정용) ---------- */
+function store(k, v){ try{ if (v === undefined) return localStorage.getItem(KEY+":"+k); localStorage.setItem(KEY+":"+k, v); }catch(e){ return null; } }
+function respondentId(){
+  let id = store("id");
+  if (!id){
+    id = (crypto.randomUUID ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2)));
+    store("id", id);
+  }
+  return id;
+}
+
+/* ---------- 설문 렌더 ---------- */
+function optHTML(q, type, value, name){
+  const id = `${q.id}__${value}`.replace(/[^\w가-힣-]/g,"_");
+  const d = q.desc && q.desc[value] ? ` <span class="opt-desc">(${q.desc[value]})</span>` : "";
+  const ex = q.exclusive === value ? " excl" : "";
+  return `<label class="opt${ex}" for="${id}"><input type="${type}" id="${id}" name="${name}" value="${value}"><span class="opt-txt"><span class="opt-name">${value}</span>${d}</span></label>`;
+}
+/* 선택지 글자 길이에 맞춰 한 줄에 들어갈 개수를 자동으로 정함 */
+function optsStyle(q, opts){
+  if (q.desc) return ' style="grid-template-columns:1fr"';
+  const L = Math.max(...opts.filter(o => o !== q.exclusive).map(o => o.length));
+  const w = Math.min(Math.round(L * 14 + 52), 250);
+  const n = opts.filter(o => o !== q.exclusive).length;
+  const cap = n <= 5 ? n : 4;                       // 한 줄 최대 개수
+  const share = `calc(${(100/cap).toFixed(3)}% - ${(8*(cap-1)/cap).toFixed(2)}px)`;
+  return ` style="grid-template-columns:repeat(auto-fill,minmax(min(100%,max(${w}px,${share})),1fr))"`;
+}
+function buildForm(){
+  let html = "";
+  let si = 0;
+  for (const s of SECTIONS){
+    html += `<section class="sec" data-step="${si}"${si ? " hidden" : ""}><div class="step-head"><h2>${s.title}</h2></div>`;
+    si++;
+    for (const q of s.items){
+      const hint = q.hint ? `<span class="q-hint">${q.hint}</span>` : "";
+      html += `<div class="q" id="wrap-${q.id}"><div class="q-head"><span class="q-no">${q.no}</span><span class="q-label">${q.label}${q.req?'<span class="req" aria-label="필수">*</span>':""}${hint}</span></div><div class="body">`;
+      if (q.type === "radio"){
+        html += `<div class="opts" role="radiogroup"${optsStyle(q, q.options)}>` + q.options.map(o => optHTML(q,"radio",o,q.id)).join("") + `</div>`;
+        if (q.more) html += `<textarea id="${q.id}_more" placeholder="간단히 소개해 주세요" hidden></textarea>`;
+      } else if (q.type === "names"){
+        html += q.rows.map((r,i) => `<div class="names"><p>${r}</p><div><input type="text" id="${q.id}_${i}_n" maxlength="20" placeholder="동료 이름" aria-label="${r} 동료 이름"><input type="text" id="${q.id}_${i}_w" maxlength="100" placeholder="이유 한 줄 (선택)" aria-label="이유"></div></div>`).join("");
+      } else if (q.type === "check"){
+        const all = q.groups.flatMap(g => g.options).concat(q.other ? [ETC] : []);
+        html += `<div class="opts"${optsStyle(q, all)}>` + all.map(o => optHTML(q,"checkbox",o,q.id)).join("") + `</div>`;
+        if (q.other) html += `<input type="text" class="etc" id="${q.id}_etc" placeholder="기타 내용을 입력해 주세요" hidden>`;
+      } else if (q.type === "grid"){
+        html += `<div class="scale-legend" aria-hidden="true"><span>1 ${q.cols[0]}</span><span>3 ${q.cols[2]}</span><span>5 ${q.cols[4]}</span></div>`;
+        q.rows.forEach((r,i) => {
+          html += `<div class="scale-row" id="${q.id}-row${i}"><p>${r}</p><div class="scale" role="radiogroup" aria-label="${r}">` +
+            q.cols.map((c,j) => `<label for="${q.id}_${i}_${j+1}"><input type="radio" id="${q.id}_${i}_${j+1}" name="${q.id}_${i}" value="${j+1}"><b>${j+1}</b><span class="sc-t">${c}</span></label>`).join("") + `</div></div>`;
+        });
+      } else {
+        html += `<textarea id="${q.id}" name="${q.id}" placeholder="자유롭게 작성해 주세요"></textarea>`;
+      }
+      html += `</div></div>`;
+    }
+    html += `</section>`;
+  }
+  html += `<div class="submit"><div class="status" id="status" role="status"></div><div class="stepnav"><button class="btn ghost" id="prevBtn" type="button" hidden>이전</button><button class="btn" id="submitBtn" type="submit">다음</button></div></div>`;
+  form.innerHTML = html;
+}
+
+function readAnswers(){
+  const a = {};
+  for (const q of ITEMS){
+    if (q.type === "radio"){
+      const el = form.querySelector(`input[name="${q.id}"]:checked`); a[q.id] = el ? el.value : ""; if (q.more){ const m = $(`#${q.id}_more`); m.hidden = a[q.id] !== q.more; a[q.id+"_more"] = m.hidden ? "" : m.value.trim(); }
+    } else if (q.type === "names"){
+      a[q.id] = q.rows.map((_,i) => [$(`#${q.id}_${i}_n`).value.trim(), $(`#${q.id}_${i}_w`).value.trim()]);
+    } else if (q.type === "check"){
+      a[q.id] = [...form.querySelectorAll(`input[name="${q.id}"]:checked`)].map(e => e.value);
+      if (q.other) a[q.id+"_etc"] = a[q.id].includes(ETC) ? $(`#${q.id}_etc`).value.trim() : "";
+    } else if (q.type === "grid"){
+      a[q.id] = q.rows.map((_,i) => { const el = form.querySelector(`input[name="${q.id}_${i}"]:checked`); return el ? Number(el.value) : 0; });
+    } else {
+      a[q.id] = $(`#${q.id}`).value.trim();
+    }
+  }
+  return a;
+}
+function fillAnswers(a){
+  for (const q of ITEMS){
+    const v = a[q.id];
+    if (v == null) continue;
+    if (q.type === "names"){ v.forEach(([n,w],i) => { $(`#${q.id}_${i}_n`).value = n; $(`#${q.id}_${i}_w`).value = w; }); continue; }
+    if (q.more) $(`#${q.id}_more`).value = a[q.id+"_more"] || "";
+    if (q.type === "radio" || q.type === "check"){
+      const vals = Array.isArray(v) ? v : [v];
+      form.querySelectorAll(`input[name="${q.id}"]`).forEach(e => { e.checked = vals.includes(e.value); });
+      if (q.other){ const t = $(`#${q.id}_etc`); t.value = a[q.id+"_etc"] || ""; t.hidden = !vals.includes(ETC); }
+    } else if (q.type === "grid"){
+      v.forEach((n,i) => { const el = $(`#${q.id}_${i}_${n}`); if (el) el.checked = true; });
+    } else {
+      $(`#${q.id}`).value = v;
+    }
+  }
+}
+function banHit(q, v){ return q.bans && typeof v === "string" && v ? q.bans.find(b => b.re.test(v)) : null; }
+function isAnswered(q, a){
+  const v = a[q.id];
+  if (q.type === "check") return v.length > 0 && !(v.includes(ETC) && !a[q.id+"_etc"]);
+  if (q.type === "grid") return v.every(n => n > 0);
+  if (q.type === "names") return v.some(x => x[0]);
+  if (banHit(q, v)) return false;
+  return !!v;
+}
+function updateProgress(){
+  const a = readAnswers();
+  const done = REQ.filter(q => isAnswered(q,a)).length;
+  $("#progText").textContent = `${step+1} / ${SECTIONS.length} 단계`;
+  $("#progBar").style.width = ((step+1) / SECTIONS.length * 100) + "%";
+  for (const q of REQ){ if (isAnswered(q,a)) clearErr(q.id); }
+  for (const q of ITEMS){ const b = banHit(q, a[q.id]); const m = $("#wrap-"+q.id).querySelector(".errmsg"); if (b){ if (!m || m.textContent !== b.msg){ clearErr(q.id); markErr(q,a); } } else if (m && q.bans && q.bans.some(x => x.msg === m.textContent)) clearErr(q.id); }
+  for (const q of ITEMS){ $("#wrap-"+q.id).classList.toggle("ok", isAnswered(q,a)); }
+  renderStepper(a);
+  store("draft", JSON.stringify(a));
+}
+function clearErr(id){
+  const w = $("#wrap-"+id); w.classList.remove("err");
+  w.querySelector(".errmsg")?.remove();
+  w.querySelectorAll(".scale-row.miss").forEach(r => r.classList.remove("miss"));
+}
+function markErr(q, a){
+  const w = $("#wrap-"+q.id);
+  w.classList.add("err");
+  if (!w.querySelector(".errmsg")){
+    const m = document.createElement("div"); m.className = "errmsg";
+    m.textContent = banHit(q, a[q.id]) ? banHit(q, a[q.id]).msg : q.type === "grid" ? "모든 항목에 응답해 주세요." : q.type === "check" && a[q.id].includes(ETC) ? "기타 내용을 입력해 주세요." : "필수 문항입니다.";
+    w.appendChild(m);
+  }
+  if (q.type === "grid") a[q.id].forEach((n,i) => { if (!n) $(`#${q.id}-row${i}`).classList.add("miss"); });
+}
+
+/* 시트에 들어갈 한 줄(머리글: 값) */
+function toRow(a){
+  const row = {};
+  for (const q of ITEMS){
+    if (q.type === "grid") q.rows.forEach((r,i) => { row[`${q.no}-${i+1}. ${r}${q.hr ? " (HR 참고) (주관식)" : ""}`] = a[q.id][i] || ""; });
+    else if (q.type === "check"){ row[`${q.no}. ${q.label}${q.hr ? " (HR 참고) (주관식)" : ""}`] = a[q.id].join(" | "); if (q.other) row[`${q.no}. 기타 내용 (주관식)`] = a[q.id+"_etc"]; }
+    else if (q.type === "names") q.rows.forEach((r,i) => { row[`${q.no}-${i+1}. ${r} (주관식)`] = a[q.id][i][0]; row[`${q.no}-${i+1}. 이유 (주관식)`] = a[q.id][i][1]; });
+    else { row[`${q.no}. ${q.label}${q.type === "radio" ? "" : " (주관식)"}`] = a[q.id]; if (q.more) row[`${q.no}. 내용 (주관식)`] = a[q.id+"_more"]; }
+  }
+  return row;
+}
+
+form.addEventListener("change", e => {
+  const t = e.target;
+  const q = ITEMS.find(x => x.id === t.name);
+  if (q && q.type === "check"){
+    if (q.exclusive && t.checked){
+      form.querySelectorAll(`input[name="${q.id}"]:checked`).forEach(e => {
+        if (t.value === q.exclusive ? e !== t : e.value === q.exclusive) e.checked = false;
+      });
+    }
+    const checked = form.querySelectorAll(`input[name="${q.id}"]:checked`);
+    if (q.max && checked.length > q.max){
+      t.checked = false;
+      const hint = $("#wrap-"+q.id).querySelector(".q-hint");
+      if (hint){ hint.textContent = `최대 ${q.max}개까지 선택할 수 있습니다`; hint.style.color = "var(--danger)"; setTimeout(()=>{hint.textContent=q.hint;hint.style.color="";},2200); }
+    }
+    if (q.other && t.value === ETC){ const et = $(`#${q.id}_etc`); et.hidden = !t.checked; if (t.checked) et.focus(); }
+  }
+  updateProgress();
+});
+form.addEventListener("input", e => { if (e.target.matches("textarea,input[type=text]")) updateProgress(); });
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const st = $("#status"); st.className = "status";
+  const a = readAnswers();
+  const missHere = SECTIONS[step].items.filter(q => q.req && !isAnswered(q,a));
+  if (missHere.length){
+    missHere.forEach(q => markErr(q,a));
+    st.className = "status bad"; st.textContent = `이 단계의 필수 문항 ${missHere.length}개가 남아 있습니다.`;
+    $("#wrap-"+missHere[0].id).scrollIntoView({behavior:"smooth", block:"center"});
+    return;
+  }
+  if (step < SECTIONS.length - 1){ showStep(step + 1); return; }
+  const miss = REQ.filter(q => !isAnswered(q,a));
+  if (miss.length){
+    showStep(SECTIONS.findIndex(sec => sec.items.includes(miss[0])), false);
+    miss.forEach(q => markErr(q,a));
+    st.className = "status bad"; st.textContent = `필수 문항 ${miss.length}개가 남아 있습니다.`;
+    $("#wrap-"+miss[0].id).scrollIntoView({behavior:"smooth", block:"center"});
+    return;
+  }
+  if (!ENDPOINT.startsWith("https://")){
+    st.className = "status bad"; st.textContent = "응답 저장 주소가 설정되지 않았습니다. 전략HR팀에 문의해 주세요.";
+    return;
+  }
+  if (TRIAL){ store("submitted", "1"); form.hidden = true; $("#done").hidden = false; $("#done h2").textContent = "끝까지 응답하셨습니다"; $("#done p").textContent = "시험용 화면이라 응답은 저장되지 않았습니다."; $("#stepper").hidden = true; $("#stepperHint").hidden = true; $("#notice").hidden = true; window.scrollTo({top:0}); return; }
+  const btn = $("#submitBtn"); btn.disabled = true; st.textContent = "제출하는 중…";
+  try{
+    const res = await fetch(ENDPOINT, { method:"POST", body: JSON.stringify({ kind: "pre", form: FORM, id: respondentId(), row: toRow(a) }) });
+    const out = await res.json();
+    if (out.error === "closed"){ st.className = "status bad"; st.textContent = "설문이 마감되었습니다. 문의: 전략HR팀 김현철 차장 02-6410-7245"; return; }
+    if (!out.ok) throw new Error(out.error || "save failed");
+    store("submitted", "1");
+    form.hidden = true; $("#done").hidden = false; $("#stepper").hidden = true; $("#stepperHint").hidden = true; $("#notice").hidden = true; window.scrollTo({top:0});
+  }catch(err){
+    st.className = "status bad"; st.textContent = "제출하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.";
+  }finally{ btn.disabled = false; }
+});
+$("#editAgain").addEventListener("click", () => { $("#done").hidden = true; form.hidden = false; $("#stepper").hidden = false; $("#stepperHint").hidden = false; showStep(0); $("#status").textContent = "수정 후 다시 제출하면 이전 응답을 대체합니다."; });
+
+/* ---------- 단계 이동 ---------- */
+/* 필수 문항이 남은 첫 단계까지만 열림 */
+function firstOpen(a){
+  const k = SECTIONS.findIndex(s => s.items.some(q => q.req && !isAnswered(q,a)));
+  return k === -1 ? SECTIONS.length - 1 : k;
+}
+function stepDone(i, a){ return visited.has(i) && SECTIONS[i].items.every(q => !q.req || isAnswered(q,a)); }
+function renderStepper(a){
+  const nav = $("#stepper"); if (!nav) return;
+  const open = firstOpen(a);
+  nav.innerHTML = SECTIONS.map((s,i) => {
+    const done = stepDone(i, a);
+    const lock = i > open;
+    const bar = i ? `<span class="sline${stepDone(i-1, a) ? " fin" : ""}"></span>` : "";
+    return bar + `<button type="button" data-go="${i}" class="${done ? "fin" : ""}" title="${i+1}. ${s.title}${lock ? " (앞 단계를 먼저 마쳐 주세요)" : ""}" aria-label="${i+1}단계 ${s.title}${done ? " 완료" : lock ? " 잠김" : ""}"${lock ? " disabled" : ""}${i === step ? ' aria-current="step"' : ""}>${i+1}</button>`;
+  }).join("");
+}
+$("#stepper").addEventListener("click", e => {
+  const b = e.target.closest("button[data-go]"); if (b) showStep(Number(b.dataset.go));
+});
+function showStep(i, scroll = true){
+  step = Math.max(0, Math.min(i, SECTIONS.length - 1, firstOpen(readAnswers())));
+  visited.add(step); store("visited", JSON.stringify([...visited]));
+  form.querySelectorAll("section.sec").forEach(el => { el.hidden = Number(el.dataset.step) !== step; });
+  $("#prevBtn").hidden = step === 0;
+  document.querySelector("header.intro").hidden = step > 0;
+  $("#submitBtn").textContent = step === SECTIONS.length - 1 ? "응답 제출하기" : "다음";
+  const st = $("#status"); st.className = "status"; st.textContent = "";
+  updateProgress();
+  store("step", String(step));
+  if (scroll) window.scrollTo({top:0});
+}
+
+/* ---------- 시작 ---------- */
+buildForm();
+if (TRIAL){ const t = document.createElement("div"); t.className = "trial"; t.textContent = "시험용 화면 · 제출해도 저장되지 않습니다"; document.body.prepend(t); }
+$("#prevBtn").addEventListener("click", () => showStep(step - 1));
+try{ const d = JSON.parse(store("draft") || "null"); if (d) fillAnswers(d); }catch(e){}
+showStep(Number(store("step")) || 0, false);
+if (!TRIAL && store("submitted") === "1"){
+  const n = $("#notice"); n.innerHTML = "<b>이미 제출한 응답이 있습니다.</b> 내용을 고쳐 다시 제출하면 이전 응답을 대체합니다."; n.hidden = false;
+}
+if (!ENDPOINT.startsWith("https://")){
+  const n = $("#notice"); n.innerHTML = "<b>설정 필요</b> · 파일 아래쪽 ENDPOINT에 Apps Script 웹 앱 URL을 붙여 넣어야 응답이 저장됩니다."; n.hidden = false;
+}
+</script>
+</body>
+</html>
