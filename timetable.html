@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>RM 업무지원 워크숍 타임테이블(안)</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<script src="config.js"></script>
+<style>
+:root{--or:#FFA500;--ink:#1E1E1C;--mu:#5A5A55;--ln:#D9D5CB;--oi:#9A5B00;--gap:10px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"IBM Plex Sans KR",sans-serif;background:#F7F6F3;color:var(--ink);word-break:keep-all;border-left:12px solid var(--or);min-height:100vh;padding:clamp(16px,2.6vh,30px) clamp(14px,2.6vw,48px) 60px;font-size:16px;line-height:1.45}
+[hidden]{display:none!important}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+header{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;justify-content:space-between}
+h1{font-size:clamp(23px,2vw,34px);letter-spacing:-.5px}header p{color:var(--mu)}
+nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 10px}
+nav button{font-weight:600;height:42px;padding:0 18px;border-radius:999px;border:1px solid #BDB8AC;background:#fff}
+nav button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.right{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.who{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mu)}
+.who input{width:8em;height:42px;border:1px solid #BDB8AC;border-radius:8px;background:#fff;padding:0 12px;color:var(--ink)}
+.who.need input{border:2px solid var(--or)}
+.bar{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;font-size:14px;color:var(--mu);margin-bottom:14px}
+#st.bad{color:#B3261E;font-weight:600}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,2.4vw,44px);align-items:start}
+h2{font-size:21px;padding-bottom:8px;border-bottom:3px solid var(--or)}
+.r{display:grid;grid-template-columns:66px minmax(0,1.5fr) minmax(0,1fr) 62px;gap:6px var(--gap);padding:10px 0;border-bottom:1px solid var(--ln);align-items:start}
+.r .t{grid-row:1/3}.r .x{grid-column:4;grid-row:1}
+.r .by{grid-column:4;grid-row:2;font-size:12px;color:#77736A;text-align:right;line-height:1.3;overflow-wrap:anywhere}
+.f{width:100%;display:block;border:1px solid #DDD9CF;border-radius:7px;background:#fff;padding:7px 9px;resize:none;overflow:hidden;line-height:1.4;min-height:38px}
+.f:hover{border-color:#A9A498}.f:focus,nav input:focus{outline:3px solid var(--or);outline-offset:0;border-color:var(--or)}
+.f::placeholder{color:#8A867C}
+.f.t{font-weight:600;color:var(--oi);text-align:center;padding:7px 2px}.f.n{font-weight:700}.f.s{font-size:15px}
+.f.saving{background:#FFF8EA}.f.bad{border-color:#B3261E;background:#FBEBEB}.f.new{background:#FFF1D6}
+.x{height:38px;border:1px solid #BDB8AC;border-radius:7px;background:#fff;color:var(--mu);font-size:14px;white-space:nowrap}
+.r.cut .f{background:transparent;color:#77736A;text-decoration:line-through}
+.r.cut .f:placeholder-shown{visibility:hidden}
+.add{margin-top:12px;width:100%;height:42px;border:1px dashed #A9A498;border-radius:8px;background:transparent;color:var(--mu);font-weight:600}
+.q .r{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,.9fr) 62px}.q .r .by{grid-column:1/-1;grid-row:auto;text-align:left}
+.q .h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,.9fr) 62px;gap:var(--gap);font-size:14px;color:var(--mu);font-weight:600;padding:10px 0 0;text-align:center}
+.cf{grid-column:1/-1;background:#FFF1D6;border-radius:8px;padding:10px 12px;font-size:15px}
+.cf button{margin:8px 8px 0 0;height:36px;padding:0 14px;border-radius:7px;border:1px solid #BDB8AC;background:#fff;font-weight:600}
+.box{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:18px;margin-top:8px}
+.box pre{white-space:pre-wrap;font:inherit;margin:8px 0}.box button{height:38px;padding:0 14px;border-radius:7px;border:1px solid #BDB8AC;background:#fff;font-weight:600;margin-right:8px}
+@media(max-width:1080px){.g{grid-template-columns:1fr}}
+@media(max-width:620px){body{border-left-width:6px}.right{margin-left:0;width:100%}
+ .r{grid-template-columns:62px minmax(0,1fr) 58px}.r .t{grid-row:1}.r .n{grid-column:2}.r .x{grid-column:3}.r .c,.r .p,.r .m{grid-column:1/-1}.r .c{order:1}.r .p{order:2}.r .m{order:3}.r .by{order:4}.r .cf{order:5}.r .by{grid-column:1/-1;grid-row:auto;text-align:left}
+ .q .h{display:none}.q .r{grid-template-columns:minmax(0,1fr) 58px}.q .r .n{grid-column:1}.q .r .x{grid-column:2}}
+@media print{@page{size:A4 landscape;margin:9mm}body{border:0;padding:0;background:#fff;font-size:11px}nav,.bar,.x,.by,.add,.r.cut,#memo{display:none!important}.g{grid-template-columns:1fr 1fr;gap:18px}.r,.q .r{grid-template-columns:44px 1.5fr 1fr;padding:3px 0}.q .r{grid-template-columns:1fr 1.7fr .9fr}.f,.f.s{border:0;padding:0 2px;min-height:0;background:none;font-size:11px;line-height:1.35;height:auto!important;field-sizing:content}.f.n{font-size:12px}.f:placeholder-shown{display:none}.r{gap:0 8px}#b{margin-top:14px;break-inside:avoid}h2{font-size:14px;padding-bottom:3px}.f::placeholder{color:transparent}}
+</style>
+</head>
+<body>
+<header><h1>RM 업무지원 워크숍 타임테이블(안)</h1><p>2027. 1. 23.(토) ~ 24.(일) · 보코 서울 명동 연회장</p></header>
+<div id="msg" class="box">불러오는 중입니다.</div>
+<div id="app" hidden>
+  <nav>
+    <button data-tab="a" aria-pressed="true">타임테이블</button><button data-tab="b" aria-pressed="false">정할 것</button>
+    <div class="right"><label class="who" id="whoBox">내 이름 <input id="who" maxlength="20" autocomplete="off"></label><button id="cp">내용 복사</button><button id="pr">인쇄</button></div>
+  </nav>
+  <div class="bar"><span>칸을 눌러 바로 고치세요. 다른 칸을 누르면 저장되고, 함께 보는 분들 화면에도 잠시 뒤 나타납니다.</span><span id="st" role="status"></span></div>
+  <div id="memo" class="box" hidden></div>
+  <div id="a" class="g">
+    <section><h2>1일차 1/23(토)</h2><div data-g="1일차"></div><button class="add" data-add="1일차">+ 1일차 순서 추가</button></section>
+    <section><h2>2일차 1/24(일)</h2><div data-g="2일차"></div><button class="add" data-add="2일차">+ 2일차 순서 추가</button></section>
+  </div>
+  <div id="b" class="q" hidden><h2>정할 것</h2><div class="h"><span>항목</span><span>결정 내용</span><span>담당 · 기한</span><span></span></div><div data-g="정할 것"></div><button class="add" data-add="정할 것">+ 항목 추가</button></div>
+</div>
+<script>
+const $ = (s, e) => (e || document).querySelector(s), $$ = (s, e) => [...(e || document).querySelectorAll(s)];
+const KEY = takeKey("plan-key"), GROUPS = ["1일차", "2일차", "정할 것"];
+const FIELDS = { "시간": ["t", "시간"], "순서": ["n", "순서 이름"], "담당": ["p s", "담당"], "내용": ["c s", "내용"], "의견": ["m s", "의견"] };
+const QF = { "순서": ["n", "항목"], "내용": ["c s", "결정 내용"], "담당": ["p s", "담당 · 기한"] };
+let items = [], busy = 0, shape = "";
+const st = (t, bad) => { $("#st").textContent = t; $("#st").className = bad ? "bad" : ""; };
+const clock = () => new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", hour12: false });
+const fit = f => { if (f.tagName === "TEXTAREA") { f.style.height = "auto"; f.style.height = f.scrollHeight + 2 + "px"; } };
+const byId = id => items.find(o => o.ID === id);
+const sorted = g => items.map((o, i) => [o, i]).filter(([o]) => o["구분"] === g).sort((a, b) => g === "정할 것" ? a[1] - b[1] : (a[0]["시간"] || "99") .localeCompare(b[0]["시간"] || "99") || a[1] - b[1]).map(x => x[0]);
+const editing = () => { const f = document.activeElement; return f && f.classList.contains("f") ? f : null; };
+const locked = f => f === document.activeElement || f.classList.contains("saving") || f.classList.contains("bad") || f.value !== f.dataset.base;
+
+function rowEl(o, g) {
+  const r = document.createElement("div"); r.className = "r"; r.dataset.id = o.ID;
+  for (const [k, [c, ph]] of Object.entries(g === "정할 것" ? QF : FIELDS)) {
+    const f = document.createElement(k === "시간" ? "input" : "textarea");
+    f.className = "f " + c; f.dataset.k = k; f.placeholder = ph; f.setAttribute("aria-label", ph);
+    if (f.tagName === "TEXTAREA") f.rows = 1; else { f.maxLength = 5; f.inputMode = "numeric"; }
+    r.append(f);
+  }
+  const x = document.createElement("button"); x.className = "x"; r.append(x);
+  const by = document.createElement("div"); by.className = "by"; r.append(by);
+  return r;
+}
+function fill(r, o, mark) {
+  r.classList.toggle("cut", o["상태"] === "빼기");
+  $(".x", r).textContent = o["상태"] === "빼기" ? "되돌리기" : "빼기";
+  $(".by", r).textContent = o["수정 시각"] ? [o["수정한 사람"], o["수정 시각"]].filter(Boolean).join(" ") : "";
+  $$(".f", r).forEach(f => {
+    const v = o[f.dataset.k] || "";
+    if (f.dataset.base === undefined || !locked(f)) {
+      if (mark && f.dataset.base !== undefined && f.dataset.base !== v) { f.classList.add("new"); setTimeout(() => f.classList.remove("new"), 4000); }
+      f.value = v; f.dataset.base = v; fit(f);
+    }
+    f.disabled = o["상태"] === "빼기";
+  });
+}
+function draw(mark) {
+  const next = GROUPS.map(g => sorted(g).map(o => o.ID).join()).join("|");
+  const hold = $$(".f").some(f => f.dataset.base !== undefined && locked(f));
+  if (next !== shape && !hold) {
+    GROUPS.forEach(g => { const box = $(`[data-g="${g}"]`), old = {}; $$(".r", box).forEach(r => old[r.dataset.id] = r); box.replaceChildren(...sorted(g).map(o => old[o.ID] || rowEl(o, g))); });
+    shape = next;
+  }
+  items.forEach(o => { const r = $(`.r[data-id="${CSS.escape(o.ID)}"]`); if (r) fill(r, o, mark); });
+}
+const put = o => { const i = items.findIndex(x => x.ID === o.ID); if (i < 0) items.push(o); else items[i] = o; };
+const who = () => $("#who").value.trim();
+
+async function send(p) {
+  busy++; st("저장 중…");
+  try { return await api({ kind: "plan", key: KEY, who: who(), ...p }); }
+  catch (e) { return { ok: false, error: "net" }; }
+  finally { busy--; }
+}
+const FAIL = { net: "저장하지 못했습니다. 인터넷 연결을 확인하고 그 칸을 다시 눌러 주세요.", gone: "시트에서 지워진 줄입니다. 새로고침해 주세요.", key: "링크의 열쇠가 바뀌었습니다. 새 링크를 받아 주세요.", full: "더 추가할 수 없습니다." };
+
+function timeFix(v) {
+  v = v.trim(); if (!v) return "";
+  const m = v.match(/^(\d{1,2})\s*[:시.]\s*(\d{0,2})/) || v.match(/^(\d{1,2})(\d{2})$/) || v.match(/^(\d{1,2})()$/);
+  if (!m || +m[1] > 23 || +(m[2] || 0) > 59) return null;
+  return m[1].padStart(2, "0") + ":" + (m[2] || "0").padStart(2, "0");
+}
+async function saveField(f, force) {
+  const r = f.closest(".r"), k = f.dataset.k;
+  if (k === "시간") { const t = timeFix(f.value); if (t === null) { f.classList.add("bad"); st("시간은 14:30처럼 적어 주세요.", true); return; } f.value = t; }
+  const v = f.value.trim(); f.classList.remove("bad");
+  if (v === f.dataset.base) { f.value = v; return; }
+  if (f.classList.contains("saving")) return;
+  f.classList.add("saving");
+  const res = await send({ op: "set", id: r.dataset.id, field: k, value: v, base: f.dataset.base, force: !!force });
+  f.classList.remove("saving");
+  if (res.ok) { f.dataset.base = res.item[k]; if (f.value.trim() === v) f.value = res.item[k]; put(res.item); st("저장했습니다 " + clock()); draw(); if (f.value.trim() !== f.dataset.base && f !== document.activeElement) saveField(f); }
+  else if (res.error === "conflict") { put(res.item); f.classList.add("bad"); st("다른 분이 먼저 고친 칸이 있습니다.", true); conflict(r, f, v, res.item[k]); }
+  else { f.classList.add("bad"); st(FAIL[res.error] || "저장하지 못했습니다. 다시 시도해 주세요.", true); }
+}
+function conflict(r, f, mine, theirs) {
+  $(".cf", r)?.remove();
+  const b = document.createElement("div"); b.className = "cf";
+  const p = document.createElement("div"); p.textContent = `다른 분이 먼저 고쳤습니다. 지금 저장된 내용: ${theirs || "(빈칸)"}`;
+  const keep = document.createElement("button"), take = document.createElement("button");
+  keep.textContent = "내 글로 저장"; take.textContent = "저장된 내용 쓰기";
+  keep.onclick = () => { b.remove(); f.classList.remove("bad"); f.dataset.base = theirs; saveField(f, true); };
+  take.onclick = () => { b.remove(); f.classList.remove("bad"); f.value = theirs; f.dataset.base = theirs; fit(f); draw(); st(""); };
+  b.append(p, keep, take); r.append(b);
+}
+async function load(first) {
+  let r;
+  try { r = await apiGet({ type: "plan", key: KEY }); } catch (e) { r = { ok: false, error: "net" }; }
+  if (r.ok) {
+    if (busy) return;
+    items = r.items; $("#msg").hidden = true; $("#app").hidden = false; draw(!first); if (first) { $$(".f").forEach(fit); memo(); }
+    return;
+  }
+  if (!first) { if (r.error === "net") st("연결이 잠시 끊겼습니다. 다시 연결하는 중입니다.", true); return; }
+  let t = "불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.";
+  if (r.error === "key") { t = "전략HR팀에서 받은 링크로 열어 주세요. 문의: 전략HR팀 김현철 차장 02-6410-7245"; try { const p = await apiGet({ type: "ping" }); if (!p.version) t = "시트의 저장 코드를 새 버전으로 배포하면 열립니다."; } catch (e) {} }
+  $("#msg").textContent = t;
+}
+/* 12/28 회의 때 이 컴퓨터에 적어 둔 메모가 있으면 보여 줌 */
+function memo() {
+  let S; try { S = JSON.parse(localStorage.getItem("rm-ws-1228") || "null"); } catch (e) {}
+  if (!S || store("memo-done")) return;
+  const Q = ["현장 이야기 자료", "우수 사례 발표자", "직무교육", "스피치 · 말씀", "조별 토의 주제", "저녁 참석 범위", "참석 인원"], L = [];
+  Object.keys(S).filter(k => /^d[12]/.test(k) && S[k]).sort().forEach(k => L.push(`${k[1]}일차 ${k.slice(2)} → ${S[k]}`));
+  Q.forEach((q, i) => { const v = [S["q" + i], S["w" + i]].filter(Boolean).join(" / "); if (v) L.push(`${q}: ${v}`); });
+  if (S.memo) L.push("의견: " + S.memo);
+  if (!L.length) return;
+  const b = $("#memo"); b.hidden = false; b.style.marginBottom = "18px";
+  const h = document.createElement("b"); h.textContent = "12/28 회의 때 이 컴퓨터에 적은 내용";
+  const p = document.createElement("pre"); p.textContent = L.join("\n");
+  const c = document.createElement("button"), x = document.createElement("button"); c.textContent = "복사"; x.textContent = "닫기";
+  c.onclick = () => copy(p.textContent, c); x.onclick = () => { store("memo-done", "1"); b.hidden = true; };
+  b.append(h, p, c, x);
+}
+async function copy(t, b) {
+  const old = b.textContent; let ok = true;
+  try { await navigator.clipboard.writeText(t); } catch (e) { const a = document.createElement("textarea"); a.value = t; document.body.append(a); a.select(); ok = document.execCommand("copy"); a.remove(); }
+  b.textContent = ok ? "복사했습니다" : "복사하지 못했습니다"; setTimeout(() => b.textContent = old, 1800);
+}
+document.addEventListener("input", e => { if (e.target.classList.contains("f")) fit(e.target); });
+document.addEventListener("focusout", e => { if (e.target.classList.contains("f")) setTimeout(() => saveField(e.target)); });
+document.addEventListener("keydown", e => { if (e.target.classList.contains("f") && e.key === "Enter" && !e.isComposing && (e.target.tagName === "INPUT" || e.ctrlKey || e.metaKey)) { e.preventDefault(); e.target.blur(); } });
+document.addEventListener("click", async e => {
+  const x = e.target.closest(".x"), a = e.target.closest(".add"), t = e.target.closest("[data-tab]");
+  if (x) { const o = byId(x.closest(".r").dataset.id); x.disabled = true; const r = await send({ op: "cut", id: o.ID, value: o["상태"] !== "빼기" }); x.disabled = false; if (r.ok) { put(r.item); draw(); st("저장했습니다 " + clock()); } else st(FAIL[r.error] || "저장하지 못했습니다.", true); }
+  if (a) { a.disabled = true; const r = await send({ op: "add", group: a.dataset.add }); a.disabled = false; if (r.ok) { put(r.item); draw(); st("추가했습니다 " + clock()); const n = $(`.r[data-id="${CSS.escape(r.item.ID)}"] .f`); if (n) { n.focus(); n.scrollIntoView({ block: "center" }); } } else st(FAIL[r.error] || "추가하지 못했습니다.", true); }
+  if (t) { $$("[data-tab]").forEach(b => b.setAttribute("aria-pressed", b === t)); $("#a").hidden = t.dataset.tab !== "a"; $("#b").hidden = t.dataset.tab !== "b"; $$(".f").forEach(fit); }
+});
+$("#who").value = store("who") || "";
+const need = () => $("#whoBox").classList.toggle("need", !who()); need();
+$("#who").oninput = () => { store("who", who()); need(); };
+$("#pr").onclick = () => print();
+$("#cp").onclick = e => { const L = ["RM 업무지원 워크숍 타임테이블(안)"]; GROUPS.forEach(g => { L.push("", g); sorted(g).filter(o => o["상태"] !== "빼기").forEach(o => { const d = [o["내용"], o["담당"] && "담당: " + o["담당"], o["의견"] && "의견: " + o["의견"]].filter(Boolean).join(" / ").replace(/\n/g, " "); L.push([o["시간"], o["순서"]].filter(Boolean).join(" ") + (d ? " | " + d : "")); }); }); copy(L.join("\n"), e.currentTarget); };
+addEventListener("resize", () => $$(".f").forEach(fit));
+addEventListener("beforeunload", e => { if (busy || $$(".f").some(f => f.dataset.base !== undefined && f.value.trim() !== f.dataset.base)) e.preventDefault(); });
+document.fonts?.ready.then(() => $$(".f").forEach(fit));
+load(true);
+setInterval(() => { if (!document.hidden && !$("#app").hidden && !busy) load(); }, 12000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !$("#app").hidden && !busy) load(); });
+</script>
+</body>
+</html>
