@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>진행 화면 · RM 업무지원 워크숍</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<script src="config.js"></script>
+<script src="qr.js"></script>
+<style>
+:root{--or:#FFA500;--oi:#9A5B00;--ink:#1E1E1C;--pa:#F7F6F3;--ca:#FFFFFF;--li:#E4E1DA;--mu:#5A5A55;--so:#C9C5BC;--dk:#2C2C29;--na:#3F5468}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#000;overflow:hidden}
+body{font-family:'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;color:var(--ink)}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}button{font:inherit}[hidden]{display:none!important}
+/* 보코 LED 3:1 — 1px = LED 1px. 좌우 여백 160, 위아래 48, 칸 사이 24로 통일 */
+#stage{position:absolute;left:0;top:0;width:2304px;height:768px;transform-origin:0 0;overflow:hidden;background:var(--pa);line-height:1.3;font-size:28px}
+#stage>section{position:absolute;inset:0;padding:48px 160px;animation:f .3s}@keyframes f{from{opacity:0}}
+.d{background:var(--ink);color:var(--pa)}.o{color:var(--or)}
+.bar:before{content:"";position:absolute;left:0;top:0;bottom:0;width:24px;background:var(--or)}
+.eb{font-size:26px;font-weight:700;color:var(--oi);display:flex;align-items:center;gap:18px;line-height:1.2}.eb:before{content:"";width:56px;height:4px;background:var(--or)}.d .eb{color:var(--or)}
+h1{font-size:128px;line-height:1.12;font-weight:700;letter-spacing:-3px}h2{font-size:64px;line-height:1.2;font-weight:700;letter-spacing:-1px;margin-top:14px}h3{font-size:38px;font-weight:700;line-height:1.3}
+.mu{color:var(--mu)}.d .mu{color:var(--so)}
+.split{display:grid;grid-template-columns:600px 1fr;column-gap:72px;align-items:center}
+.mid{display:flex;flex-direction:column;justify-content:center}
+.sub{font-size:40px;margin-top:24px;line-height:1.4}
+.cards{display:grid;gap:24px}.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--ca);border:2px solid var(--li);border-radius:20px;padding:32px 34px}.d .card{background:var(--dk);border-color:var(--dk)}
+.card p{margin-top:10px;font-size:28px;line-height:1.45;color:var(--mu)}.d .card p{color:var(--so)}
+.no{width:60px;height:60px;border-radius:50%;background:var(--ink);color:var(--or);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;margin-bottom:18px}.d .no{background:var(--or);color:var(--ink)}
+.rules{display:flex;flex-direction:column;gap:18px;margin-top:32px;font-size:32px}.rules li{display:flex;gap:18px;align-items:center}.rules .no{width:44px;height:44px;font-size:24px;margin:0;flex:none}
+.tm{background:#ECE9E2;border-radius:20px;padding:22px 32px;cursor:pointer;user-select:none}.d .tm{background:var(--dk)}.tm small{display:flex;justify-content:space-between;font-size:24px;font-weight:700;color:var(--oi)}.d .tm small{color:var(--or)}
+.tm b{display:block;font-size:104px;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-2px}.tm .ln{height:10px;border-radius:5px;background:var(--so);overflow:hidden;margin-top:8px}.d .tm .ln{background:#484843}.tm .ln i{display:block;height:100%;background:var(--or)}
+.tm.end b{color:#C8321E}.d .tm.end b{color:var(--or)}
+.tag{position:absolute;right:160px;top:3px;line-height:1.2;font-size:22px;font-weight:700;background:#FFE4AE;color:#6B3F00;border-radius:999px;padding:6px 20px;z-index:3}body.clean .tag{display:none}
+/* 빙고판 */
+.bg{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:1fr 1fr;height:672px;border:6px solid var(--ink);background:var(--ink);gap:4px}
+.bg div{background:#fff;position:relative;padding:58px 16px 14px;text-align:center;font-size:29px;font-weight:700;line-height:1.38;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.bg div>i{position:absolute;left:18px;top:10px;font-style:normal;color:var(--or);font-size:34px}.bg em{font-style:normal;font-weight:400;font-size:27px;color:var(--oi);border-top:2px dashed var(--so);margin-top:16px;padding-top:14px;width:100%}
+.bg span,.bg em,.card p,h2{text-wrap:balance}.bg .q{color:#DDD9D0;font-size:96px}.bg .ex{background:#FFF1D6}
+/* 일정 */
+.tt{display:grid;grid-template-columns:1fr 1fr;gap:72px}.tt h3{display:flex;align-items:baseline;gap:16px;border-bottom:4px solid var(--ink);padding-bottom:8px}.tt h3 small{font-size:26px;font-weight:400;color:var(--mu)}
+.tt li{display:grid;grid-template-columns:130px 1fr;align-items:center;font-size:var(--f,30px);font-weight:600;height:var(--h,46px);border-bottom:1px solid var(--li);padding:0 12px}.tt li.r{color:#77736B;font-weight:400}.tt li b{font-variant-numeric:tabular-nums;font-weight:600}
+.tt li.now{background:var(--ink);color:#fff;border-radius:8px}.tt li.now b{color:var(--or)}
+/* 이름 벽 */
+.wall{position:absolute;inset:0;padding:40px 60px;display:grid;grid-template-columns:repeat(17,1fr);align-content:space-between;justify-items:center;font-size:34px;font-weight:600;color:rgba(247,246,243,.24);height:100%;grid-auto-rows:62px;align-items:center;white-space:nowrap}
+.op{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--ink);border:3px solid var(--or);border-radius:28px;width:900px;padding:44px 40px;text-align:center}
+/* 자리 */
+.teams{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:1fr 1fr;gap:18px;height:560px}.teams>div{background:#fff;border:2px solid var(--li);border-radius:16px;padding:14px 18px;font-size:26px;line-height:1.35;overflow:hidden}.teams b{display:block;font-size:30px;border-bottom:3px solid var(--or);padding-bottom:4px;margin-bottom:8px}
+.teams .nm{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-weight:600}.teams .nm i{display:block;height:32px;border-bottom:2px dotted var(--so)}
+.floor{position:relative;height:560px;border:4px solid var(--ink);border-radius:12px;background:#fff}.floor span{position:absolute;transform:translate(-50%,-50%);width:112px;height:112px;border-radius:50%;background:#FFF1D6;border:5px solid var(--or);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:32px}.floor em{position:absolute;left:28%;right:28%;top:0;background:var(--ink);color:#fff;font-style:normal;text-align:center;font-size:24px;padding:5px}
+/* 설문 비교 */
+.lg{display:flex;gap:28px;font-size:26px;font-weight:700}.lg span{display:flex;align-items:center;gap:10px}.lg i{width:22px;height:22px;border-radius:6px;background:var(--c)}
+.cmp{display:flex;flex-direction:column;gap:10px}.cmp .r{display:grid;grid-template-columns:560px 1fr 90px;gap:28px;align-items:center;font-size:28px;font-weight:600}
+.dot{position:relative;height:74px}.dot:before{content:"";position:absolute;left:0;right:0;top:46px;height:4px;background:var(--li)}.dot i{position:absolute;top:34px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:var(--c)}.dot s{position:absolute;top:44px;height:8px;background:var(--so)}.dot b{position:absolute;top:-2px;transform:translateX(-50%);font-size:26px;color:var(--t)}
+.bars .r{grid-template-columns:480px 1fr}.bars .r div{display:flex;flex-direction:column;gap:5px}.bars p{display:flex;align-items:center;gap:12px;font-size:24px;line-height:1}.bars p i{height:22px;border-radius:4px;background:var(--c);min-width:3px}
+.wait{border:4px dashed var(--so);border-radius:20px;height:500px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:36px;color:var(--mu);line-height:1.5}
+.pick{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}.pick button{height:180px;border:3px solid var(--li);border-radius:20px;background:#fff;font-size:60px;font-weight:700;color:var(--ink);cursor:pointer}.pick button.on{background:var(--or);border-color:var(--or)}
+.chips{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.chips div{border:3px solid #45453F;border-radius:16px;text-align:center;font-size:36px;font-weight:700;padding:14px 0;color:var(--so)}.chips small{display:block;font-size:24px;font-weight:400}.chips .ok{background:var(--or);border-color:var(--or);color:var(--ink)}
+.qr{background:#fff;border-radius:24px;padding:14px;width:420px;height:420px}.qr svg{display:block;width:100%;height:100%}
+.ph{height:672px;background:#ECE9E2;border-radius:20px;display:flex;align-items:center;justify-content:center;gap:16px;overflow:hidden;font-size:34px;color:var(--mu);text-align:center;line-height:1.5}.ph img{min-width:0;max-width:100%;max-height:100%;object-fit:contain;flex:0 1 auto}
+.step{opacity:.65;transition:.3s}.step.on{opacity:1;border-color:var(--or)!important;background:#FFF6E5}.step span{font-size:26px;font-weight:700;color:var(--oi)}
+.list{display:grid;grid-auto-flow:column;gap:10px 28px;font-size:28px}.list div{background:var(--dk);border-radius:10px;padding:8px 18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.list b{color:var(--or);margin-right:14px}
+/* 조작 */
+#hud{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);max-width:98vw;display:flex;align-items:center;background:rgba(30,30,28,.95);color:#ddd;border-radius:14px;padding:5px;z-index:50;font-size:14px;transition:opacity .3s;overflow-x:auto}#hud.h{opacity:0;pointer-events:none}#hud>*{white-space:nowrap;padding:8px 11px;border:0;background:none;color:inherit}#hud button{cursor:pointer;border-radius:9px}#hud button:hover{background:#3a3a36}#ver{color:#8f8b83}
+#over{position:fixed;inset:0;background:rgba(13,13,12,.96);z-index:60;overflow:auto;padding:28px}#over>div{max-width:1300px;margin:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}#over h4{grid-column:1/-1;color:#bbb;margin:10px 0 0;font-size:15px}#over button{text-align:left;background:#1f1f1d;color:#eee;border:1px solid #3a3a36;border-radius:12px;padding:12px 14px;font-size:15px;cursor:pointer}#over button b{color:var(--or);margin-right:8px}#over small{display:block;color:#FFCF7A;margin-top:4px}#over .cur{border-color:var(--or)}
+#note{position:fixed;left:12px;right:12px;bottom:62px;background:rgba(27,27,25,.97);color:#eee;border-radius:14px;padding:16px 20px;z-index:55;font-size:17px;line-height:1.6;max-height:40vh;overflow:auto}
+#blk{position:fixed;inset:0;background:#000;z-index:40}
+#side{position:fixed;inset:0;background:#141413;color:#eee;padding:26px;display:grid;grid-template-rows:auto 1fr auto;gap:18px;z-index:80;font-size:20px;line-height:1.6}#side .t{display:flex;justify-content:space-between;font-size:44px;font-weight:700;font-variant-numeric:tabular-nums}#side h3{color:var(--or);font-size:28px}#side .c{display:flex;gap:10px}#side .c button{flex:1;border:0;border-radius:12px;background:#33332f;color:#fff;font-weight:700;padding:18px;cursor:pointer}#side .c button:last-child{background:var(--or);color:var(--ink);flex:2}
+</style>
+</head>
+<body>
+<div id="stage"></div><div id="blk" hidden></div><div id="note" hidden></div><div id="over" hidden></div>
+<div id="hud"><button data-k="prev" aria-label="이전">◀</button><span id="pos"></span><button data-k="next" aria-label="다음">▶</button><button data-k="g">목록 G</button><button data-k="n">메모 N</button><button data-k="p">발표자 창 P</button><button data-k="h">준비 표시 H</button><button data-k="b">검은 화면 B</button><button data-k="f">전체 화면 F</button><button data-k="key" id="kst"></button><span id="ver">v1228-1929</span></div>
+<script>
+"use strict";
+const $ = s => document.querySelector(s), Q = new URLSearchParams(location.search), DEMO = Q.has("demo");
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const LOGO = d => `<img src="logo.svg" alt="GoodRich" style="height:44px;align-self:flex-start">`;
+
+/* ---------- 시트에서 읽는 자료 ----------
+   타임테이블·설문 집계는 바로 읽고, 이름이 든 자료(조·방·본사 임직원·사진)는 운영자 링크(#k=열쇠)로 한 번 연 노트북에서만 읽음 */
+const hk = (location.hash.match(/k=([\w-]+)/) || [])[1];
+if (hk) { store("screenKey", hk); history.replaceState(null, "", location.pathname + location.search); }
+const keep = (k, v) => { if (v !== undefined) { store("s:" + k, JSON.stringify(v)); return v; } try { return JSON.parse(store("s:" + k)); } catch (e) { return null; } };
+const D = { plan: keep("plan"), dash: null, teams: keep("teams"), rooms: keep("rooms"), staff: keep("staff"), photos: {}, st: {} };
+const BASE = [["p1","1일차","10:00","여는 말 · 공감 빙고"],["p2","1일차","11:00","스피치"],["p3","1일차","11:30","중식"],["p4","1일차","13:00","Value CODE · 업무지원의 역할"],["p5","1일차","14:00","휴식"],["p6","1일차","14:20","현장 이야기"],["p7","1일차","14:50","조별 토의"],["p8","1일차","16:10","갤러리 · 조별 발표"],["n5ae3822d","1일차","16:30","본부장 감사 인사 및 격려 포상"],["p9","1일차","16:50","1일차 마무리"],["p10","1일차","17:00","체크인 · 휴식"],["p11","1일차","18:00","소통의 시간 (석식)"],["p15","2일차","10:00","디지털 AI 활용 및 보안 교육"],["p16","2일차","10:50","휴식"],["p17","2일차","11:00","말씀"],["p18","2일차","11:30","만족도 조사"],["p19","2일차","12:00","마무리 · 귀가"]].map(r => ({ ID: r[0], 구분: r[1], 시간: r[2], 순서: r[3], 상태: "" }));
+const mins = t => { const m = String(t).match(/^(\d{1,2}):(\d\d)$/); return m ? m[1] * 60 + +m[2] : null; };
+const plan = g => (D.plan || BASE).filter(o => o.구분 === g && o.상태 !== "빼기" && o.순서 && mins(o.시간) != null).sort((a, b) => mins(a.시간) - mins(b.시간));
+const base = id => BASE.find(o => o.ID === id);
+const it = id => (D.plan || BASE).find(o => o.ID === id && o.시간) || base(id);
+const at = id => it(id).시간;
+const nextOf = id => { const o = it(id), l = plan(o.구분), i = l.findIndex(x => x.ID === id); return l[i + 1] || { 시간: "", 순서: "" }; };
+const DAY = { "1일차": "2027-01-23", "2일차": "2027-01-24" };
+const names = () => D.teams ? D.teams.flatMap(t => t.names) : [];
+const headcount = () => names().length || 68;
+
+async function get(p) { const r = await apiGet(p); if (!r.ok) throw new Error(r.error); return r; }
+async function load() {
+  const k = store("screenKey");
+  const jobs = [get({ type: "plan", key: PLAN_KEY }).then(r => { if (r.items.length) D.plan = keep("plan", r.items); }), get({ type: "dash" }).then(r => { if (!DEMO) D.dash = r; })];
+  if (k) for (const t of ["teams", "rooms", "staff"]) jobs.push(get({ type: t, key: k }).then(r => { const has = t === "teams" ? r.items.some(x => x.names.length) : r.items.length; D[t] = keep(t, has ? r.items : null); D.keyOk = true; }).catch(e => { if (e.message === "key") D.keyOk = false; }));
+  await Promise.allSettled(jobs); draw(true); hud();
+}
+
+/* ---------- 타이머 ---------- 누르거나 S = 시작·멈춤, ↑↓ = 1분 조정 */
+const T = {};
+function tm(id, m) { return T[id] = T[id] || { all: m * 60, left: m * 60, end: 0 }; }
+const left = t => t.end ? Math.round((t.end - Date.now()) / 1000) : t.left;
+function toggle(t) { if (t.end) { t.left = left(t); t.end = 0; } else { if (t.left <= 0) t.left = t.all; t.end = Date.now() + t.left * 1000; } tick(); }
+function adj(t, m) { if (t.until != null) { t.shift = (t.shift || 0) + m; } else { t.left = Math.max(0, left(t) + m * 60); t.all = Math.max(t.all, t.left, 60); if (t.end) t.end = Date.now() + t.left * 1000; } tick(); }
+const fmt = s => { s = Math.max(0, s); const h = s / 3600 | 0, m = (s % 3600) / 60 | 0, x = String(s % 60).padStart(2, "0"); return h ? `${h}:${String(m).padStart(2, "0")}:${x}` : `${m}:${x}`; };
+const tbox = (id, m) => { tm(id, m); return `<div class="tm" data-t="${id}"><small><span>남은 시간</span><span class="ck"></span></small><b></b><div class="ln"><i></i></div></div>`; };
+/* 휴식: 행사 당일이면 다음 순서 시각까지 자동으로 줄어들고, 그 전에는 전체 시간만 보임 */
+function brk(id) { const s = mins(at(id)), n = nextOf(id), e = mins(n.시간); T[id] = Object.assign(T[id] || {}, { day: DAY[it(id).구분], s, until: e, all: (e - s) * 60 }); return `<div class="tm" data-t="${id}"><small><span>남은 시간</span></small><b></b><div class="ln"><i></i></div></div>`; }
+function rest(t) {
+  if (t.until == null) return left(t);
+  const end = new Date(t.day + "T00:00:00+09:00").getTime() + (t.until + (t.shift || 0)) * 60000, r = Math.round((end - Date.now()) / 1000), full = t.all + (t.shift || 0) * 60;
+  return r > full || r < -3600 ? full : r;
+}
+function tick() {
+  let main = "";
+  document.querySelectorAll("#stage .tm").forEach(e => { const t = T[e.dataset.t], r = rest(t); e.querySelector("b").textContent = fmt(r); e.querySelector("i").style.width = Math.max(0, Math.min(100, r / (t.all + (t.shift || 0) * 60) * 100)) + "%"; e.classList.toggle("end", r <= 0); const c = e.querySelector(".ck"); if (c) c.textContent = t.end ? "" : r === t.all ? "시작 전" : "멈춤"; main = fmt(r); });
+  const s = document.querySelector("[data-steps]");
+  if (s) { const t = T[s.dataset.steps], used = t.all - left(t); let sum = 0, on = -1; const l = [...s.querySelectorAll(".step")]; l.forEach((e, i) => { if (used >= sum) on = i; sum += e.dataset.m * 60; }); l.forEach((e, i) => e.classList.toggle("on", i === on)); }
+  if (bc && !Q.has("presenter")) bc.postMessage({ i: cur, t: main, step: sub });
+}
+setInterval(tick, 500);
+
+/* ---------- 설문 비교 ---------- */
+const PAIR = [["22-1", "3-1", "협업이 원활하다"], ["22-2", "3-3", "설계사가 업무지원의 역할과 범위를 이해한다"], ["22-3", "3-2", "업무지원이 설계사의 영업 상황을 이해한다"], ["22-4", "3-4", "업무지원이 결정할 수 없는 부분을 설계사가 안다"], ["22-5", "3-5", "업무지원이 지연·보완 사유를 충분히 설명한다"], ["22-6", "3-6", "서로 존중하는 태도로 소통한다"]];
+const HARD = "서류·정보 누락으로 다시 주고받는 일|촉박한 요청·마감 일정|진행 상황·처리 결과 공유 부족|보완·지연 사유를 잘 모름(설명 부족)|보험사·전산 사유의 지연|같은 내용의 반복 문의·안내|연락·응답 지연|누구에게 물어야 할지 모름(책임 소재)|기준·안내가 사람마다 다름|감정적 대립·태도".split("|");
+if (DEMO) { const o = a => ({ 1: a[0], 2: a[1], 3: a[2], 4: a[3], 5: a[4] }), cnt = k => Object.fromEntries(HARD.map((h, i) => [h, 6 + (i * k) % 29])); D.dash = { support: { count: 60, items: PAIR.map((p, i) => ({ q: p[0] + ". ", counts: o([3 + i, 12, 20, 18 - i, 7]) })).concat({ q: "23. ", answered: 60, counts: cnt(7) }) }, rm: { count: 120, items: PAIR.map((p, i) => ({ q: p[1] + ". ", counts: o([2, 6 + i * 2, 24, 50, 38 - i * 4]) })).concat({ q: "4. ", answered: 120, counts: cnt(11) }) } }; }
+const find = (f, n) => D.dash && D.dash[f].items.find(x => x.q.startsWith(n) && !/[\d-]/.test(x.q[n.length] || " "));
+const avg = x => { let s = 0, n = 0; Object.entries(x.counts).forEach(([k, c]) => { if (+k) { s += k * c; n += c; } }); return n ? s / n : null; };
+const LG = `<div class="lg"><span style="--c:var(--or)"><i></i>업무지원</span><span style="--c:var(--na)"><i></i>설계사</span></div>`;
+const WAIT = `<div class="wait">사전 설문은 1/4(월) ~ 1/7(목)에 진행합니다<br>응답이 들어오면 이 자리에 비교 그래프가 나타납니다</div>`;
+const both = () => D.dash && D.dash.support.count && D.dash.rm.count;
+function dots() {
+  if (!both()) return WAIT;
+  const x = v => (v - 1) / 4 * 100;
+  return LG + `<div class="cmp">` + PAIR.map(p => { const a = find("support", p[0]), b = find("rm", p[1]); if (!a || !b) return ""; const u = avg(a), v = avg(b); if (u == null || v == null) return ""; const near = Math.abs(u - v) < .35, off = near ? (u <= v ? [-26, 26] : [26, -26]) : [0, 0]; return `<div class="r"><span>${p[2]}</span><div class="dot"><s style="left:${x(Math.min(u, v))}%;width:${Math.abs(x(u) - x(v))}%"></s><i style="--c:var(--or);left:${x(u)}%"></i><i style="--c:var(--na);left:${x(v)}%"></i><b style="--t:var(--oi);left:${x(u)}%;margin-left:${off[0]}px">${u.toFixed(1)}</b><b style="--t:var(--na);left:${x(v)}%;margin-left:${off[1]}px">${v.toFixed(1)}</b></div><span style="text-align:right" title="차이">${Math.abs(u.toFixed(1) - v.toFixed(1)).toFixed(1)}</span></div>`; }).join("") + `</div><p class="mu" style="font-size:24px;margin-top:6px">5점 만점 평균, 왼쪽 끝 1점 · 오른쪽 끝 5점, 맨 오른쪽 숫자는 차이</p>`;
+}
+function hard() {
+  const a = find("support", "23"), b = find("rm", "4"); if (!both() || !a || !b) return WAIT;
+  const p = (o, h) => o.answered ? (o.counts[h] || 0) / o.answered * 100 : 0;
+  const l = HARD.map(h => [h, p(a, h), p(b, h)]).sort((x, y) => y[1] + y[2] - x[1] - x[2]).slice(0, 7), mx = Math.max(1, ...l.flatMap(x => [x[1], x[2]]));
+  return LG + `<div class="cmp bars" style="gap:16px;margin-top:16px">` + l.map(r => `<div class="r"><span>${r[0]}</span><div><p style="--c:var(--or)"><i style="width:${r[1] / mx * 88}%"></i>${Math.round(r[1])}%</p><p style="--c:var(--na)"><i style="width:${r[2] / mx * 88}%"></i>${Math.round(r[2])}%</p></div></div>`).join("") + `</div>`;
+}
+
+/* ---------- 장 만들기 ---------- */
+const BINGO = [["오늘 이 워크숍에 오려고 알람을 5개 넘게 맞췄다", "몇 개 맞췄어요?"], ["퇴근길에 “아, 그 서류!” 하고 생각난 적 있다", "그래서 다시 들어갔어요?"], ["전화 받자마자 목소리만 듣고 어느 설계사인지 맞혀 본 적 있다", "몇 초 만에 맞혀 봤어요?"], ["업무 메신저 안 읽은 알림이 99+를 찍어 본 적 있다", "그날 무슨 일이 있었어요?"], ["설계사에게 간식이나 선물을 받아 본 적 있다", "제일 기억에 남는 건 뭐였어요?"], ["꿈에서 업무를 처리해 본 적 있다", "꿈에서는 잘 처리됐어요?"], ["내 잘못이 아닌데 대신 사과해 본 적 있다", "그때 어떤 마음이었어요?"], ["다른 본부 동료에게 도움을 받아 본 적 있다", "누구에게, 어떤 도움이었어요?"], ["점심 메뉴 고르는 시간이 업무 처리 시간보다 길었던 적 있다", "결국 뭐 먹었어요?"], ["이 일을 하며 힘이 된 한마디가 있다", "어떤 한마디였어요?"]];
+const board = f => `<div class="bg">${BINGO.map((b, i) => f(b, i)).join("")}</div>`;
+const title = (eb, h, s) => `<div class="eb">${eb}</div><h1 style="margin-top:22px">${h}</h1>${s ? `<p class="sub mu">${s}</p>` : ""}`;
+const rest2 = (id, eb, h, s) => { const n = nextOf(id); return `<div class="split" style="height:100%;grid-template-columns:1fr 760px"><div>${title(eb, h, `<b class="o">${n.시간}</b>에 다시 시작합니다${s ? "<br>" + s : ""}`)}</div><div class="cards"><div class="card"><span class="o" style="font-size:24px;font-weight:700">다음 순서</span><h3 style="margin-top:6px">${esc(n.순서)}</h3></div>${brk(id)}</div></div>`; };
+const li = a => `<ol class="rules">${a.map((x, i) => `<li><span class="no">${i + 1}</span><span>${x}</span></li>`).join("")}</ol>`;
+const quote = "고민은 함께 꺼내고, 답은 우리가 찾고, 실행은 서로 돕습니다";
+let picks = (keep("picks") || []), sub = 0;
+const photoBox = n => `<div class="ph" data-ph="${n || ""}">${!n ? "발표할 조를 고르면 개선안 사진이 나옵니다" : !store("screenKey") ? "운영자 링크로 열면 조별 사진이 나옵니다" : "사진을 불러오는 중입니다"}</div>`;
+
+const S = [
+["1일차 오전"],
+{ id: "seat", n: "자리배치도", tag: () => names().length ? "" : "명단 받으면 이름이 채워집니다 · 배치(안)", note: "입장하는 동안 띄워 둡니다. 명단 탭에 조를 적으면 이름이 자동으로 나옵니다.", h: () => { const P = [[25, 30], [50, 30], [75, 30], [14, 58], [38, 58], [62, 58], [86, 58], [25, 85], [50, 85], [75, 85]]; return `<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">우리 조를 찾아 앉아 주세요</h2></div><div style="display:grid;grid-template-columns:640px 1fr;gap:36px;margin-top:28px"><div class="floor"><em>스크린</em>${P.map((p, i) => `<span style="left:${p[0]}%;top:${p[1]}%">${i + 1}조</span>`).join("")}</div><div class="teams">${Array.from({ length: TEAMS }, (_, i) => { const l = D.teams ? D.teams[i].names : []; return `<div><b>${i + 1}조</b><div class="nm">${l.length ? l.map(x => `<span>${esc(x)}</span>`).join("") : "<i></i>".repeat(i < 8 ? 7 : 6)}</div></div>`; }).join("")}</div></div>`; } },
+{ id: "opening", n: "첫 화면", d: 1, tag: () => names().length ? "" : "명단 받으면 이름이 채워집니다", note: "첫인사. 이틀 모두 보코에서 진행합니다.", h: () => { const l = names().length ? names() : Array(68).fill("○○○"), R = l.length > 74 ? 7 : 6, room = 17 * R - 7 * (R - 2), pad = Math.max(0, (room - l.length) >> 1); let k = 0; const cells = Array.from({ length: 17 * R }, (_, i) => { const r = i / 17 | 0, c = i % 17; if (r >= 1 && r < R - 1 && c >= 5 && c <= 11 || r === R - 1 && c < pad) return "<span></span>"; return `<span>${esc(l[k++] || "")}</span>`; }).join(""); return `<div class="wall">${cells}</div><div class="op">${LOGO()}<p class="o" style="font-weight:700;margin-top:14px;font-size:30px">2027 RM 업무지원 워크숍</p><h1 style="font-size:104px;margin-top:10px">오늘, <span class="o">${headcount()}명</span>이<br>함께합니다</h1><p style="margin-top:20px">1/23(토) ~ 1/24(일) · 보코 서울 명동 연회장</p></div>`; } },
+{ id: "welcome", n: "환영 인사", note: "환영 인사 뒤 바로 공감 빙고로 넘어갑니다.", c: "mid", h: () => `<div class="eb">환영합니다</div><h1 style="margin-top:20px;font-size:112px">설계사 곁에서 늘,<br>함께 일해 온 여러분</h1><p class="sub" style="color:var(--oi);font-weight:700;font-size:46px">오늘은 여러분의 이야기를 먼저 듣겠습니다</p>` },
+{ id: "bingo", n: "공감 빙고 · 방법", note: "빙고판은 조별 A3 1장입니다. 1등이 나온 뒤에도 남은 칸을 채우도록 안내합니다.", h: () => `<div class="split"><div><div class="eb">서로 알아가기</div><h2 style="font-size:88px">우리 그룹<br><span style="color:#C27A00">공감 빙고</span></h2>${li(["해당하는 조원의 <b>이름</b>을 적습니다", "이름 아래 질문을 <b>물어봅니다</b>", "한 사람은 <b>최대 2칸</b>까지", "<b>7칸</b>을 먼저 채운 조가 1등!"])}</div>${board((b, i) => i ? `<div><i>${i + 1}</i><span class="q">?</span></div>` : `<div class="ex"><i>1</i><span>${b[0]}</span><em>↳ ${b[1]}</em></div>`)}</div>` },
+{ id: "bingo-all", n: "공감 빙고 · 진행", note: "타이머를 누르면 시작합니다. 10분이 지나도 7칸을 채운 조가 없으면 가장 많이 채운 조가 1등입니다(안).", h: () => `<div class="split" style="grid-template-columns:480px 1fr;column-gap:48px"><div><div class="eb">우리 그룹 공감 빙고</div><h2>이름을 적고,<br>물어보세요</h2><p class="mu" style="margin:24px 0 40px;font-size:30px;line-height:1.5">한 사람은 최대 2칸<br>7칸을 채우면 손을 들어 주세요</p>${tbox("bingo", 10)}</div>${board((b, i) => `<div><i>${i + 1}</i><span>${b[0]}</span><em>${b[1]}</em></div>`)}</div>` },
+{ id: "leader", n: "조장 정하기", d: 1, tag: "조장 정하는 방법(안)", note: "우리 조 번호와 같은 번호 칸에 이름이 적힌 사람이 조장입니다. 그 칸이 비었으면 다음 번호 칸을 봅니다. 10조 다음은 1번 칸입니다.", h: () => `<div class="split" style="grid-template-columns:520px 1fr;column-gap:56px"><div><div class="eb">조장 정하기</div><h2>우리 조 <span class="o">조장</span>은?</h2><p class="mu" style="font-size:32px;line-height:1.5;margin-top:24px">우리 조 번호와 <b style="color:#fff">같은 번호 칸</b>에<br>이름이 적힌 사람입니다</p><p class="mu" style="margin-top:24px">칸이 비었다면 다음 번호 칸</p></div><div class="cards" style="grid-template-columns:repeat(5,1fr);gap:18px;height:672px;grid-template-rows:1fr 1fr">${BINGO.map((b, i) => `<div class="card" style="padding:24px 22px"><h3><span class="o" style="font-size:56px">${i + 1}조</span></h3><p style="color:var(--or);font-weight:700;margin-top:0">${i + 1}번 칸</p><p style="color:#fff;font-size:27px">${b[0]}</p></div>`).join("")}</div></div>` },
+{ id: "role", n: "조장이 할 일", note: "조장이 기록, 발표, 시간 담당을 정합니다.", c: "mid", h: () => `<div class="split" style="grid-template-columns:480px 1fr"><div><div class="eb">조장의 역할</div><h2>조장이<br>해 주실 일</h2></div><div class="cards c3">${[["토의 진행", "조원 모두가 한 번씩 말할 수 있게 이끌어 주세요"], ["조원 챙기기", "이틀 동안 우리 조의 연락 창구가 되어 주세요"], ["저녁 호스트", "우리 조에 온 본사 손님을 소개하고 대화를 열어 주세요"]].map((x, i) => `<div class="card"><span class="no">${i + 1}</span><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join("")}</div></div><div class="d" style="border-radius:20px;padding:26px 36px;margin-top:32px;display:grid;grid-template-columns:444px repeat(3,1fr);gap:24px;align-items:center"><h3 class="o">함께 정해 주세요</h3>${[["기록", "활동지 정리, 사진 올리기"], ["발표", "뽑히면 3분 발표"], ["시간", "남은 시간 알려 주기"]].map(x => `<div style="background:var(--dk);border-radius:14px;padding:16px 26px"><b style="font-size:32px">${x[0]}</b><br><span style="color:var(--so)">${x[1]}</span></div>`).join("")}</div>` },
+{ id: "timetable", n: "이틀의 일정", tag: "일정(안)", note: "타임테이블 페이지에서 고친 시간과 순서가 이 장에 그대로 나옵니다.", h: () => { const l = ["1일차", "2일차"].map(plan), n = Math.max(l[0].length, l[1].length), h = Math.min(50, Math.floor(485 / n)); const now = new Date(), m = now.getHours() * 60 + now.getMinutes(), today = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10); return `<div class="eb">과정 안내</div><h2 style="margin:6px 0 18px">이틀의 일정</h2><div class="tt" style="--h:${h}px;--f:${Math.min(31, h * .64)}px">${l.map((a, i) => { const g = ["1일차", "2일차"][i], on = DAY[g] === today ? a.filter(o => mins(o.시간) <= m).pop() : null; return `<div><h3>${g}<small>${["1/23(토)", "1/24(일)"][i]} · 보코 연회장</small></h3><ul>${a.map(o => `<li class="${o === on ? "now" : /휴식|중식|귀가/.test(o.순서) ? "r" : ""}"><b>${o.시간}</b><span>${esc(o.순서)}</span></li>`).join("")}</ul></div>`; }).join("")}</div>`; } },
+{ id: "promise", n: "이틀의 약속", d: 1, note: "해당부서 활동지에 있는 문구를 그대로 썼습니다. 오후 조별 토의의 바탕이 됩니다.", c: "mid", h: () => `<div class="eb">이틀 동안, 우리의 약속</div><div class="cards c3" style="margin-top:40px">${[["고민은", "함께 꺼내고", "누구의 잘못인지 묻지 않고<br>반복되는 고민을 이야기합니다"], ["답은", "우리가 찾고", "우리가 바꿀 수 있는 것부터<br>방법을 직접 만듭니다"], ["실행은", "서로 돕습니다", "본부가 달라도<br>함께 해보고 나눕니다"]].map((x, i) => `<div class="card" style="border-top:8px solid var(--or);padding:44px"><b class="o" style="font-size:34px">0${i + 1}</b><h2 style="font-size:60px">${x[0]}<br>${x[1]}</h2><p style="font-size:32px;margin-top:20px">${x[2]}</p></div>`).join("")}</div>` },
+{ id: "speech", n: "스피치", d: 1, bar: 1, tag: "말씀하실 분 검토 중", note: "대표이사 또는 이경신 총괄대표. 정해지면 이름과 제목을 넣습니다.", c: "mid", h: () => title("1일차 · " + at("p2"), "Speech") },
+{ id: "lunch", n: "점심시간", d: 1, bar: 1, note: "당일에는 다음 순서 시각까지 자동으로 줄어듭니다. ↑↓로 1분씩 조정합니다.", h: () => rest2("p3", "1일차 · 점심", "점심시간", "맛있게 드시고 오세요") },
+["1일차 오후"],
+{ id: "value", n: "Value CODE", d: 1, bar: 1, tag: "강의 자료 받으면 연결", note: "박재찬 차장 강의. 자료를 받으면 이 뒤에 이어 붙입니다.", c: "mid", h: () => title("1일차 · " + at("p4"), "Value CODE<br><span style='font-size:76px;letter-spacing:-1px'>업무지원의 역할</span>", "박재찬 차장") },
+{ id: "break1", n: "휴식", d: 1, bar: 1, note: "↑↓로 1분씩 조정합니다.", h: () => rest2("p5", "1일차 · 휴식", "잠시 쉬어 갑니다") },
+{ id: "story", n: "현장 이야기 · 표지", d: 1, bar: 1, note: "업무지원과 설계사에게 같은 질문을 했습니다. 서로 다르게 본 곳을 함께 봅니다.", c: "mid", h: () => title("사전 설문 결과 함께 보기", "같은 일,<br>서로 다른 <span class='o'>시선</span>") },
+{ id: "who", n: "설문 · 응답 인원", tag: () => both() && !DEMO ? "" : DEMO ? "예시 숫자" : "설문 후 자동 표시", note: "응답 인원은 설문 시트에서 바로 읽습니다.", h: () => `<div class="split" style="height:100%"><div><div class="eb">누가 답했나</div><h2>업무지원과 설계사가<br>같은 질문에<br>답했습니다</h2></div><div class="cards c2">${[["업무지원", "support", "--or"], ["설계사", "rm", "--na"]].map(x => `<div class="card" style="border-top:10px solid var(${x[2]});padding:56px 60px"><h3>${x[0]}</h3><h1 style="font-size:180px;margin-top:20px">${D.dash && D.dash[x[1]].count ? D.dash[x[1]].count : "–"}<span style="font-size:64px">명</span></h1></div>`).join("")}</div></div>` },
+{ id: "view", n: "설문 · 서로를 보는 눈", tag: () => both() && !DEMO ? "" : DEMO ? "예시 숫자" : "설문 후 자동 표시", note: "점 사이가 벌어질수록 생각이 다른 문항입니다. 결과가 나오면 제목을 핵심 한 문장으로 바꿉니다.", h: () => `<div class="split" style="height:100%;grid-template-columns:440px 1fr"><div><div class="eb">서로를 보는 눈</div><h2 style="font-size:56px">어디에서<br>생각이<br>다를까요?</h2></div><div>${dots()}</div></div>` },
+{ id: "hard", n: "설문 · 협업의 고민", tag: () => both() && !DEMO ? "" : DEMO ? "예시 숫자" : "설문 후 자동 표시", note: "두 쪽 비율을 더해 많은 순으로 7개가 나옵니다. 조별 토의 주제로 이어집니다.", h: () => `<div class="split" style="height:100%;grid-template-columns:440px 1fr"><div><div class="eb">설계사와 협업의 고민</div><h2 style="font-size:56px">함께 일할 때<br>무엇이<br>어려울까요?</h2><p class="mu" style="margin-top:20px;font-size:26px">최대 3개 선택<br>응답자 대비 비율</p></div><div>${hard()}</div></div>` },
+{ id: "discuss", n: "조별 토의 안내", tag: "토의 주제는 설문 뒤 확정", note: "14:50~16:10은 80분입니다. 활동 ① 30분과 활동 ② 40분을 쓰면 안내와 활동지 교체에 10분이 남습니다.", c: "mid", h: () => `<div class="eb">조별 토의 · ${at("p7")} ~ ${nextOf("p7").시간}</div><h2 style="font-size:76px">우리 조 고민을, 우리 손으로 풀어 봅니다</h2><div class="cards c3" style="margin-top:36px">${[["① 고민 정의서", "30분", "반복되는 고민 하나를 골라<br>진짜 원인을 찾습니다"], ["② 함께 푸는 방법", "40분", "바꿀 수 있는 것을 중심으로<br>개선안 1~2개를 만듭니다"], ["갤러리 · 발표", "20분", "다른 조 개선안에 투표하고<br>상위 3개 조가 발표합니다"]].map(x => `<div class="card" style="border-top:8px solid var(--or)"><h3 style="display:flex;justify-content:space-between;font-size:42px">${x[0]}<span style="color:var(--oi)">${x[1]}</span></h3><p style="font-size:32px;margin-top:16px">${x[2]}</p></div>`).join("")}</div><p style="text-align:center;font-size:34px;font-weight:700;margin-top:32px;background:var(--ink);color:#fff;border-radius:999px;padding:16px">${quote}</p>` },
+{ id: "act1", n: "활동 ① 고민 정의서", note: "타이머를 시작하면 지금 단계가 자동으로 밝아집니다. 해결책이 나오면 아이디어 주차장에 적게 합니다.", h: () => `<div class="split" style="height:100%;grid-template-columns:560px 1fr;column-gap:56px"><div><div class="eb">조별 활동 ①</div><h2 style="font-size:80px">고민 정의서</h2><p class="mu" style="font-size:30px;line-height:1.5;margin:20px 0 32px">해결책은 아직 쓰지 않습니다<br>떠오르면 <b>아이디어 주차장</b>에 메모!</p>${tbox("act1", 30)}</div><div class="cards c2" data-steps="act1">${[["고민", 5, "“○○할 때, ○○ 때문에 힘들다”<br>한 문장으로 적기"], ["실제 사례", 7, "언제, 어떤 설계사·업무에서<br>어떤 일이 있었는지"], ["원인", 10, "“왜 반복될까?”를<br>세 번 묻기"], ["나눠 보기", 8, "바꿀 수 없는 것과<br>바꿀 수 있는 것으로 나누기"]].map((x, i) => `<div class="card step" data-m="${x[1]}" style="height:300px"><h3 style="font-size:44px;display:flex;justify-content:space-between">${i + 1}. ${x[0]}<span style="font-size:34px">${x[1]}분</span></h3><p style="font-size:34px;margin-top:20px">${x[2]}</p></div>`).join("")}</div></div>` },
+{ id: "act2", n: "활동 ② 함께 푸는 방법", note: "20분이 지나면 개선안 정리로 넘어가도록 알려 줍니다. 5분 전에는 사진 올리기를 안내합니다.", h: () => `<div class="split" style="height:100%;grid-template-columns:560px 1fr;column-gap:56px"><div><div class="eb">조별 활동 ②</div><h2 style="font-size:80px">함께 푸는 방법</h2><p class="mu" style="font-size:30px;line-height:1.5;margin:20px 0 32px"><b>바꿀 수 있는 것</b>을 중심으로<br>아이디어를 모읍니다</p>${tbox("act2", 40)}</div><div><div class="cards c3">${[["내가 · 우리 본부에서", "월요일부터 바로<br>바꿀 수 있는 것"], ["동료 · 다른 본부와 함께", "서로 돕기로<br>약속할 것"], ["설계사 · 보험사 · 본사와 함께", "안내 방식, 기준, 시스템이<br>바뀌어야 하는 것"]].map(x => `<div class="card" style="height:330px"><h3>${x[0]}</h3><p style="font-size:32px">${x[1]}</p></div>`).join("")}</div><div class="d" style="border-radius:20px;padding:36px 44px;margin-top:24px"><h3 class="o" style="font-size:42px">우리 조 개선안 1~2개로 정리</h3><p style="font-size:36px;margin-top:12px">무엇을 → 누가 → 언제부터</p></div></div></div>` },
+{ id: "upload", n: "사진 올리기", d: 1, note: "조장 1명이 활동지 ② 한 장만 올립니다. 1/23 아침에 현황 탭의 현장 응답 받기를 O로 바꿔야 저장됩니다. 업로드 현황은 5초마다 갱신됩니다.", h: () => `<div style="display:grid;grid-template-columns:420px 1fr;gap:72px;align-items:center;height:100%"><div><div class="qr">${QR.svg(SITE + "photo.html", { quiet: 2 })}</div></div><div><div class="eb">조장 1명만</div><h2 style="font-size:76px"><span class="o">함께 푸는 방법</span>을 찍어 올려 주세요</h2><p class="sub mu" style="margin:16px 0 32px;font-size:34px">정면에서 가로로, 글씨가 읽히도록 찍습니다. 발표 때 이 화면에 띄웁니다.</p><div class="chips" id="chips"></div></div></div>`, on: poll },
+{ id: "gallery", n: "갤러리 · 투표", tag: "시간(안)", note: "16:10~16:30은 20분입니다. 갤러리 10분, 3개 조 발표 9분이라 이동과 집계 시간이 빠듯합니다.", h: () => `<div class="split" style="height:100%;grid-template-columns:560px 1fr;column-gap:56px"><div><div class="eb">갤러리</div><h2 style="font-size:76px">다른 조 개선안을<br>보러 갑니다</h2><div style="margin-top:36px">${tbox("gallery", 10)}</div></div><div class="cards c3">${[["돌아보기", "조원이 함께 다니며<br>다른 조 활동지를 봅니다"], ["스티커 3장", "우리 조가 해보고 싶은<br>3개 조를 골라<br><b>1장씩</b> 붙입니다"], ["우리 조는 제외", "스티커를 많이 받은<br><b>3개 조</b>가 발표합니다"]].map((x, i) => `<div class="card" style="height:430px"><span class="no">${i + 1}</span><h3 style="font-size:44px">${x[0]}</h3><p style="font-size:32px">${x[1]}</p></div>`).join("")}</div></div>` },
+{ id: "vote", n: "발표할 조 고르기", note: "스티커를 많이 받은 순서대로 조를 누릅니다. 다시 누르면 취소됩니다. 동점이면 조장끼리 가위바위보(안).", h: () => `<div class="split" style="height:100%"><div><div class="eb">투표 결과</div><h2 style="font-size:80px">어느 조의 방법을<br>들어 볼까요?</h2><p class="sub mu">${picks.length ? picks.map((p, i) => `<b style="color:var(--ink)">${i + 1}번째 ${p}조</b>`).join("<br>") : "상위 3개 조가 3분씩 발표합니다"}</p></div><div class="pick">${Array.from({ length: TEAMS }, (_, i) => `<button data-pick="${i + 1}" class="${picks.includes(i + 1) ? "on" : ""}">${i + 1}조</button>`).join("")}</div></div>` },
+{ id: "present", n: "조별 발표", subs: () => Math.max(1, picks.length), note: "→를 누르면 다음 발표 조로 넘어가고, 마지막 조 다음에 다음 장으로 갑니다.", h: () => { const n = picks[sub]; return `<div class="split" style="height:100%;grid-template-columns:440px 1fr;column-gap:48px"><div><div class="eb">조별 발표</div><h1 style="margin-top:16px">${n ? n + "조" : "발표"}</h1><p class="sub mu" style="margin-bottom:36px">무엇을, 누가, 언제부터</p>${tbox("pre" + sub, 3)}</div>${photoBox(n)}</div>`; }, on: photo },
+{ id: "award", n: "본부장 감사 인사 · 포상", d: 1, bar: 1, tag: "본부별 영상 · 포상 명단 받으면 연결", note: "이진희 팀장. 본부별 감사 영상을 받으면 이 뒤에 이어 붙입니다.", c: "mid", h: () => title("1일차 · " + at("n5ae3822d"), "고맙습니다,<br><span class='o'>덕분입니다</span>", "본부장 감사 인사 및 격려 포상") },
+{ id: "day1end", n: "1일차 마무리", d: 1, note: "석식 시간과 장소를 한 번 더 말합니다.", c: "mid", h: () => `<div class="eb">1일차 마무리</div><h2 style="font-size:84px">오늘 우리는, <span class="o">고민을 꺼내고 방법을 찾았습니다</span></h2><div class="cards c3" style="margin-top:44px">${[[at("p10"), "체크인 · 휴식", "방 번호는 다음 화면에서 확인"], [at("p11"), "소통의 시간", "이 자리로 다시 모입니다<br>본사 임직원과 함께하는 저녁"], ["내일 " + at("p15"), it("p15").순서, "보코 연회장"]].map(x => `<div class="card"><b class="o" style="font-size:52px">${x[0]}</b><h3>${esc(x[1])}</h3><p>${x[2]}</p></div>`).join("")}</div>` },
+["1일차 저녁"],
+{ id: "rooms", n: "객실 안내", d: 1, tag: () => D.rooms ? "" : "객실 배정 후 자동 표시", note: "명단 탭에 방 번호를 적으면 나옵니다. 이름이 나오므로 안내가 끝나면 넘깁니다.", h: () => { const r = D.rooms || []; return `<div style="display:flex;justify-content:space-between;align-items:end"><h2 style="margin:0">내 방을 확인해 주세요</h2><p class="mu" style="font-size:32px"><b class="o">${at("p11")}</b>까지 이 자리로 와 주세요</p></div>${r.length ? `<div class="list" style="margin-top:28px;grid-template-rows:repeat(9,54px);grid-auto-columns:1fr">${r.map(x => `<div><b>${esc(x.no)}</b>${esc([x.a, x.b].filter(Boolean).join(", "))}</div>`).join("")}</div>` : `<div class="wait" style="margin-top:28px;border-color:#55554f;color:var(--so)">객실이 배정되면 방 번호와 이름이 나옵니다</div>`}`; } },
+{ id: "checkin", n: "체크인 · 휴식", d: 1, bar: 1, note: "석식 테이블을 준비하는 시간입니다.", h: () => rest2("p10", "1일차 · 체크인", "편히 쉬었다 오세요") },
+{ id: "dinner", n: "소통의 시간", d: 1, bar: 1, note: "석식을 시작하며 띄웁니다.", c: "mid", h: () => title("1일차 · " + at("p11"), "소통의 시간", "맛있게 드시고, 편하게 이야기 나눠 주세요") },
+{ id: "staff", n: "함께한 본사 임직원", d: 1, tag: () => D.staff ? "" : "본사 참석 명단 받으면 자동 표시", note: "명단 탭에서 구분 본사, 석식 O인 분이 나옵니다.", h: () => { const r = D.staff || []; return `<div class="eb">함께하는 저녁</div><h2>오늘 저녁, 함께한 본사 임직원입니다</h2>${r.length ? `<div class="list" style="margin-top:32px;grid-template-rows:repeat(${Math.max(4, Math.ceil(r.length / 4))},58px);grid-auto-columns:1fr">${r.map(x => `<div><b>${esc(x.name)} ${esc(x.rank)}</b>${esc(x.dept)}</div>`).join("")}</div>` : `<div class="wait" style="margin-top:32px;height:440px;border-color:#55554f;color:var(--so)">참석하는 임직원의 이름과 부서가 나옵니다</div>`}`; } },
+{ id: "quiz", n: "업무지원 O·X 퀴즈", d: 1, tag: "문제 준비 중", note: "문제가 정해지면 이 뒤에 문제와 정답 장을 붙입니다.", h: () => `<div class="split" style="height:100%;grid-template-columns:1fr 900px"><div>${title("다 함께", "업무지원<br><span class='o'>O·X 퀴즈</span>", "맞으면 O, 아니면 X")}</div><div class="cards c2">${["O", "X"].map((x, i) => `<div style="height:430px;border-radius:32px;background:${i ? "var(--dk)" : "var(--or)"};color:${i ? "var(--or)" : "var(--ink)"};display:flex;align-items:center;justify-content:center;font-size:320px;font-weight:700;line-height:1">${x}</div>`).join("")}</div></div>` },
+{ id: "night", n: "1일차 끝", d: 1, note: "내일 시작 시각과 장소를 안내합니다.", c: "mid", h: () => title("오늘도 고생 많으셨습니다", "내일 <span class='o'>" + at("p15") + "</span>에 만나요", "보코 연회장 · " + esc(it("p15").순서)) },
+["2일차"],
+{ id: "day2", n: "2일차 첫 화면", note: "입장하는 동안 띄워 둡니다.", c: "mid", h: () => `${LOGO()}<h1 style="margin-top:30px">좋은 아침입니다</h1><p class="sub"><b style="color:var(--oi)">${at("p15")}</b>에 ${esc(it("p15").순서)}부터 시작합니다</p>` },
+{ id: "ai", n: "디지털 AI 활용 및 보안 교육", d: 1, bar: 1, tag: "강의 자료 받으면 연결", note: "안우석 차장 강의. 자료를 받으면 이 뒤에 이어 붙입니다.", c: "mid", h: () => title("2일차 · " + at("p15"), "디지털·AI 활용<br><span class='o'>그리고 보안</span>", "안우석 차장") },
+{ id: "break2", n: "휴식", d: 1, bar: 1, note: "↑↓로 1분씩 조정합니다.", h: () => rest2("p16", "2일차 · 휴식", "잠시 쉬어 갑니다") },
+{ id: "words", n: "말씀", d: 1, bar: 1, tag: "제목(안) · 하실 분 검토 중", note: "정해지면 이름과 제목을 넣습니다.", c: "mid", h: () => title("2일차 · " + at("p17"), "함께 나아갈 우리") },
+{ id: "survey", n: "만족도 조사", d: 1, tag: "문항 확정 후 QR 연결", note: "만족도 페이지가 만들어지면 QR이 들어갑니다.", h: () => `<div style="display:grid;grid-template-columns:420px 1fr;gap:72px;align-items:center;height:100%"><div class="qr" style="background:none;border:4px dashed #55554f;display:flex;align-items:center;justify-content:center;font-size:36px;color:var(--so)">QR 자리</div><div>${title("2일차 · " + at("p18"), "이틀, 어떠셨나요?", "여러분의 의견으로 다음 워크숍을 준비합니다")}</div></div>` },
+{ id: "thanks", n: "마무리 · 귀가", d: 1, note: "두고 가는 물건이 없는지 안내합니다.", c: "mid", h: () => `${LOGO()}<h1 style="margin-top:34px">함께해 주셔서<br><span class="o">고맙습니다</span></h1><p class="sub">${quote}</p>` },
+];
+const L = S.filter(x => !Array.isArray(x)); L.forEach((x, i) => x.no = i + 1);
+const tagOf = s => typeof s.tag === "function" ? s.tag() : s.tag || "";
+
+/* ---------- 화면 조작 ---------- */
+let cur = Math.max(0, L.findIndex(x => x.id === (Q.get("s") || store("cur")))), pollT = 0;
+const bc = "BroadcastChannel" in window ? new BroadcastChannel("rm-screen") : null;
+function draw(keepAnim) {
+  const s = L[cur]; clearInterval(pollT);
+  const e = document.createElement("section"); e.dataset.id = s.id; e.className = [s.d ? "d" : "", s.bar ? "bar" : "", s.c || ""].join(" "); e.innerHTML = s.h() + (tagOf(s) ? `<span class="tag">${tagOf(s)}</span>` : ""); if (keepAnim) e.style.animation = "none";
+  $("#stage").replaceChildren(e); $("#note").textContent = `${s.no}. ${s.n} — ${s.note || ""}`; if (s.on) s.on(); hud(); tick();
+}
+function go(i) { cur = Math.max(0, Math.min(L.length - 1, i)); sub = 0; store("cur", L[cur].id); draw(); }
+function next() { const s = L[cur]; if (s.subs && sub < s.subs() - 1) { sub++; draw(); } else if (cur < L.length - 1) go(cur + 1); }
+function prev() { if (sub) { sub--; draw(); } else if (cur) { const p = L[cur - 1]; cur--; sub = p.subs ? p.subs() - 1 : 0; store("cur", p.id); draw(); } }
+function hud() { $("#pos").textContent = `${cur + 1} / ${L.length}`; $("#kst").textContent = !store("screenKey") ? "명단 연결 안 됨" : D.keyOk === false ? "열쇠 확인 필요" : "명단 연결됨"; }
+function poll() {
+  const show = () => { const b = $("#chips"); if (b) b.innerHTML = Array.from({ length: TEAMS }, (_, i) => `<div class="${D.st[i + 1] ? "ok" : ""}">${i + 1}조<small>${D.st[i + 1] ? "올라왔어요" : "기다리는 중"}</small></div>`).join(""); };
+  const f = () => get({ type: "status" }).then(r => { D.st = r.photos || {}; show(); }).catch(() => {}); show(); f(); pollT = setInterval(f, 5000);
+}
+async function photo() {
+  const n = picks[sub], k = store("screenKey"); if (!n || !k) return;
+  const put = l => { const b = $(`[data-ph="${n}"]`); if (!b) return; if (!l.length) { b.textContent = "아직 올라온 사진이 없습니다"; return; } b.replaceChildren(...l.map(x => { const i = new Image(); i.src = x.data; i.alt = n + "조 개선안"; i.style.maxWidth = 100 / l.length + "%"; return i; })); };
+  if (D.photos[n]) put(D.photos[n]);
+  try { const r = await get({ type: "photos", team: n, key: k }); if (r.items.length) D.photos[n] = r.items; put(r.items); } catch (e) { const b = $(`[data-ph="${n}"]`); if (b && !D.photos[n]) b.textContent = "사진을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요"; }
+}
+function over() { const o = $("#over"); if (!o.hidden) { o.hidden = true; return; } const b = document.createElement("div"); S.forEach(s => { if (Array.isArray(s)) { const h = document.createElement("h4"); h.textContent = s[0]; b.append(h); return; } const x = document.createElement("button"); x.innerHTML = `<b>${s.no}</b>${s.n}${tagOf(s) ? `<small>${tagOf(s)}</small>` : ""}`; if (L[cur] === s) x.className = "cur"; x.onclick = () => { o.hidden = true; go(s.no - 1); }; b.append(x); }); o.replaceChildren(b); o.hidden = false; }
+const curT = () => { const e = document.querySelector("#stage .tm"); return e && T[e.dataset.t]; };
+function act(k) {
+  if (k === "next") next(); else if (k === "prev") prev(); else if (k === "g") over(); else if (k === "n") $("#note").hidden = !$("#note").hidden;
+  else if (k === "b") $("#blk").hidden = !$("#blk").hidden; else if (k === "h") document.body.classList.toggle("clean");
+  else if (k === "f") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
+  else if (k === "p") window.open("screen.html?presenter" + (DEMO ? "&demo" : ""), "rm-presenter", "width=900,height=640");
+  else if (k === "s") { const t = curT(); if (t && t.until == null) toggle(t); } else if (k === "up" || k === "down") { const t = curT(); if (t) adj(t, k === "up" ? 1 : -1); }
+  else if (k === "key") { const v = prompt("시트 현황 탭의 '화면 열쇠'를 넣어 주세요", ""); if (v) { store("screenKey", v.trim()); load(); } }
+  else if (k === "esc") { $("#over").hidden = $("#note").hidden = $("#blk").hidden = true; }
+}
+const KEYS = { ArrowRight: "next", PageDown: "next", " ": "next", Enter: "next", ArrowLeft: "prev", PageUp: "prev", ArrowUp: "up", ArrowDown: "down", Escape: "esc" };
+const CODE = { KeyG: "g", KeyN: "n", KeyB: "b", KeyH: "h", KeyF: "f", KeyP: "p", KeyS: "s", Period: "b" };
+const fit = () => { const k = Math.min(innerWidth / 2304, innerHeight / 768); $("#stage").style.transform = `translate(${(innerWidth - 2304 * k) / 2}px,${(innerHeight - 768 * k) / 2}px) scale(${k})`; };
+
+if (Q.has("presenter")) {                               // 발표자 창: 메모와 남은 시간, 이 창에서도 넘길 수 있음
+  document.title = "발표자 창 · RM 업무지원 워크숍"; document.body.insertAdjacentHTML("beforeend", `<div id="side"><div class="t"><span id="clk"></span><span class="o" id="pt"></span></div><div><h3 id="pn"></h3><p id="pm"></p><p id="px" style="color:#aaa;margin-top:20px"></p></div><div class="c"><button data-k="prev">이전</button><button data-k="s">타이머 시작·멈춤</button><button data-k="next">다음</button></div></div>`);
+  $("#hud").hidden = true; let seen = 0;
+  bc.onmessage = e => { if (e.data.i == null) return; seen = Date.now(); const s = L[e.data.i], n = L[e.data.i + 1]; $("#pn").textContent = `${s.no}. ${s.n}`; $("#pm").textContent = s.note || ""; $("#px").textContent = n ? "다음: " + n.n : "마지막 장입니다"; $("#pt").textContent = e.data.t; };
+  setInterval(() => { $("#clk").textContent = new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }); if (Date.now() - seen > 3000) $("#pn").textContent = "진행 화면 창을 열어 주세요"; }, 500);
+  const send = k => bc.postMessage({ k });
+  addEventListener("keydown", e => { const k = KEYS[e.key] || CODE[e.code]; if (["next", "prev", "s", "b", "up", "down"].includes(k) && !e.repeat) { e.preventDefault(); send(k); } });
+  $("#side").onclick = e => { const b = e.target.closest("[data-k]"); if (b) { send(b.dataset.k); b.blur(); } };
+} else {
+  if (bc) bc.onmessage = e => { if (e.data.k) act(e.data.k); };
+  addEventListener("keydown", e => { if (e.ctrlKey || e.metaKey || e.altKey) return; const k = KEYS[e.key] || CODE[e.code]; if (!k) return; e.preventDefault(); if (!e.repeat || k === "up" || k === "down") act(k); });
+  addEventListener("click", e => { const b = e.target.closest("[data-k],[data-pick],.tm"); if (!b) return; if (b.dataset.k) { act(b.dataset.k); b.blur(); } else if (b.dataset.pick) { const n = +b.dataset.pick; picks = picks.includes(n) ? picks.filter(x => x !== n) : picks.length < 3 ? picks.concat(n) : picks; keep("picks", picks); draw(true); } else { const t = T[b.dataset.t]; if (t.until == null) toggle(t); } });
+  let hide; const wake = () => { $("#hud").classList.remove("h"); document.body.style.cursor = ""; clearTimeout(hide); hide = setTimeout(() => { $("#hud").classList.add("h"); document.body.style.cursor = "none"; }, 3000); };
+  addEventListener("pointermove", wake); addEventListener("pointerdown", wake); wake();
+  addEventListener("resize", fit); fit(); draw(); load(); setInterval(() => { if (!curT()) load(); }, 60000);
+}
+</script>
+</body>
+</html>
