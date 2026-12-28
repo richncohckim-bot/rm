@@ -41,8 +41,7 @@ h1{font-size:28px;margin:0;line-height:1.3}.sub{color:var(--muted);font-size:15p
   </div>
 </div>
 <script>
-const $ = s => document.querySelector(s), KEY = takeKey("screen-key"), DEMO = new URLSearchParams(location.search).has("demo");
-if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+const $ = s => document.querySelector(s), DEMO = new URLSearchParams(location.search).has("demo");
 const NAME = { support: "업무지원", rm: "RM(설계사)" }; let D = null, F = "support";
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
 const track = p => { const t = el("div", "tr"), i = el("i"); i.style.width = Math.min(100, p) + "%"; t.append(i); return t; };
@@ -82,8 +81,8 @@ const demo = () => { const o = { "1. 근속기간": { "1년 미만": 9, "1~3년"
   const items = Object.entries(o).map(([q, counts]) => ({ q, text: false, answered: 52, counts })); items.push({ q: "5. 가장 개선이 필요한 문제 (주관식)", text: true, answered: 47, counts: {} });
   return { ok: true, open: true, support: { target: 68, count: 52, days: { "2027-01-04": 28, "2027-01-05": 15, "2027-01-06": 9 }, items }, rm: { target: 0, count: 0, days: {}, items: [] } }; };
 async function load() {
-  let r; try { r = DEMO ? demo() : await apiGet({ type: "dash", key: KEY }); } catch (e) { r = { error: "net" }; }
-  if (!r.ok) { if (D) { $("#at").textContent = "· 연결이 잠시 끊겼습니다"; return; } $("#msg").textContent = r.error === "key" ? "체크 페이지에서 화면 열쇠를 넣은 뒤 다시 열어 주세요." : r.error === "unknown type" ? "시트의 저장 코드를 새 버전으로 배포하면 열립니다." : "불러오지 못했습니다. 새로고침해 주세요."; return; }
+  let r; try { r = DEMO ? demo() : await apiGet({ type: "dash" }); } catch (e) { r = { error: "net" }; }
+  if (!r.ok) { if (D) { $("#at").textContent = "· 연결이 잠시 끊겼습니다"; return; } $("#msg").textContent = r.error === "key" ? "시트의 저장 코드를 새 버전으로 배포하면 열립니다." : "불러오지 못했습니다. 새로고침해 주세요."; return; }
   D = r; $("#msg").hidden = true; $("#app").hidden = false;
   $("#at").textContent = `· ${DEMO ? "예시 데이터" : r.open ? "응답 받는 중" : "마감"} · ${new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", hour12: false })} 기준`; sum(); qs();
 }

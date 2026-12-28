@@ -78,7 +78,7 @@ section+section{margin-top:30px}
 </div>
 <script>
 const $ = (s, e) => (e || document).querySelector(s), $$ = (s, e) => [...(e || document).querySelectorAll(s)];
-const KEY = takeKey("plan-key"), GROUPS = ["1일차", "2일차", "정할 것"];
+const KEY = PLAN_KEY, GROUPS = ["1일차", "2일차", "정할 것"];
 const FIELDS = { "시간": ["t", "시간"], "순서": ["n", "순서 이름"], "내용": ["", "내용"], "담당": ["", "담당"], "의견": ["", "의견"] };
 const QF = { "순서": ["n", "항목"], "내용": ["", "결정 내용"], "담당": ["", "담당 · 기한"] };
 const BREAK = /휴식|중식|체크인|마무리|귀가/;
@@ -135,7 +135,7 @@ async function send(p) {
   catch (e) { return { ok: false, error: "net" }; }
   finally { busy--; }
 }
-const FAIL = { net: "저장하지 못했습니다. 인터넷 연결을 확인하고 그 칸을 다시 눌러 주세요.", gone: "시트에서 지워진 줄입니다. 새로고침해 주세요.", key: "링크의 열쇠가 바뀌었습니다. 새 링크를 받아 주세요.", full: "더 추가할 수 없습니다." };
+const FAIL = { net: "저장하지 못했습니다. 인터넷 연결을 확인하고 그 칸을 다시 눌러 주세요.", gone: "시트에서 지워진 줄입니다. 새로고침해 주세요.", key: "시트의 타임테이블 열쇠가 바뀌어 저장하지 못했습니다.", full: "더 추가할 수 없습니다." };
 
 function timeFix(v) {
   v = v.trim(); if (!v) return "";
@@ -176,7 +176,7 @@ async function load(first) {
   }
   if (!first) { if (r.error === "net") st("연결이 잠시 끊겼습니다. 다시 연결하는 중입니다.", true); return; }
   let t = "불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.";
-  if (r.error === "key") { t = "전략HR팀에서 받은 링크로 열어 주세요. 문의: 전략HR팀 김현철 차장 02-6410-7245"; try { const p = await apiGet({ type: "ping" }); if (!p.version) t = "시트의 저장 코드를 새 버전으로 배포하면 열립니다."; } catch (e) {} }
+  if (r.error === "key") t = "시트 현황 탭의 타임테이블 열쇠가 바뀌었습니다. 문의: 전략HR팀 김현철 차장 02-6410-7245";
   $("#msg").textContent = t;
 }
 /* 12/28 회의 때 이 컴퓨터에 적어 둔 메모가 있으면 보여 줌 */

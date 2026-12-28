@@ -21,7 +21,6 @@
 .links small{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:2px}
 .links .off{background:transparent;color:var(--muted);cursor:default}
 .links>:not(.off):hover{border-color:var(--orange)}
-.key{display:grid;grid-template-columns:1fr auto;gap:10px}.key .btn{width:auto;margin:0;padding:0 22px}
 @media (max-width:560px){.links{grid-template-columns:1fr}}
 </style>
 </head>
@@ -29,59 +28,38 @@
 <div class="wrap">
   <div class="top"><img src="logo.svg" alt="GoodRich"><span>전략HR팀 · 운영자용</span></div>
   <div class="hero"><div class="eyebrow">2027. 1. 23.(토) ~ 24.(일)</div><h1>RM 업무지원 워크숍 체크 페이지</h1><p>워크숍 페이지를 한곳에서 열고, 시트와 잘 연결됐는지 확인합니다.</p></div>
-  <div class="card" id="keyCard"><h2>화면 열쇠</h2><p class="hint" id="keyHint">RM 시트 '현황' 탭의 '화면 열쇠'를 한 번 넣으면 이 브라우저가 기억합니다.</p>
-    <div class="key"><input type="text" id="key" aria-label="화면 열쇠" autocomplete="off"><button class="btn orange" id="keyBtn">확인</button></div></div>
-  <div class="card"><h2>바로 가기</h2><p class="hint" id="lkHint"></p><div class="links" id="links"></div></div>
+  <div class="card"><h2 style="margin-bottom:12px">바로 가기</h2><div class="links" id="links"></div></div>
   <div class="card"><h2>연결 점검</h2><p class="hint">테스트 응답을 넣어 보고, 마지막 단계에서 자동으로 지웁니다. 1조 사진이 이미 3장이면 사진 저장은 실패로 나옵니다.</p>
     <ul class="steps" id="steps"></ul><div class="sum" id="sum" role="status"></div><button class="btn orange" id="run">점검 시작</button></div>
   <div class="foot">2027 RM 업무지원 워크숍 · 전략HR팀</div>
 </div>
 <script>
 const $ = s => document.querySelector(s);
-let KEY = takeKey("screen-key"), L = null;
-if (location.hash) history.replaceState(null, "", location.pathname);
-function links() {
-  const box = $("#links"); box.replaceChildren();
-  const add = (n, d, href) => { const e = document.createElement(href ? "a" : "div"); e.textContent = n; const s = document.createElement("small"); s.textContent = d; e.append(s); if (href) { e.href = href; e.target = "_blank"; e.rel = "noopener"; } else e.className = "off"; box.append(e); return e; };
-  const plan = L && L.planKey ? new URL("timetable.html#k=" + L.planKey, SITE).href : "";
-  add("타임테이블(안)", plan ? "해당부서와 함께 고치는 페이지" : "화면 열쇠를 넣으면 열립니다", plan);
-  if (L && L.sheet) add("RM 업무지원 워크숍 시트", "명단, 현황, 응답", L.sheet);
-  add("사전 설문 응답 대시보드", L ? "업무지원과 RM(설계사) 응답 현황" : "화면 열쇠를 넣으면 열립니다", L ? new URL("dashboard.html", SITE).href : "");
-  add("사전 설문 · 업무지원", "준비 중 · 1/4(월) 시작"); add("사전 설문 · RM(설계사)", "준비 중"); add("진행 화면", "준비 중"); add("조별 사진 · 한줄다짐 · 만족도", "준비 중");
-}
-async function unlock() {
-  if (!KEY) { links(); return; }
-  try {
-    const r = await apiGet({ type: "links", key: KEY });
-    if (r.ok) { L = r; store("screen-key", KEY); $("#keyCard").hidden = true; }
-    else if (r.error === "key") { store("screen-key", null); KEY = ""; $("#keyHint").textContent = "열쇠가 맞지 않습니다. '현황' 탭의 값을 그대로 복사해 넣어 주세요."; }
-    else $("#keyHint").textContent = "시트의 저장 코드를 새 버전으로 배포한 뒤 다시 열어 주세요.";
-  } catch (e) { $("#keyHint").textContent = "연결하지 못했습니다. 새로고침해 주세요."; }
-  links();
-}
-$("#keyBtn").onclick = () => { KEY = $("#key").value.trim(); unlock(); };
-$("#key").onkeydown = e => { if (e.key === "Enter") $("#keyBtn").click(); };
-const STEPS = [["연결", "시트의 저장 코드가 응답하는지"], ["사전 설문 저장", "업무지원, RM(설계사) 테스트 응답 1건씩"], ["조별 사진 저장", "1조로 테스트 사진 1장"], ["한줄다짐 저장", "테스트 다짐 1건"], ["만족도 저장", "테스트 응답 1건"], ["사진 · 다짐 읽기", "진행 화면이 읽어 가는지"], ["명단 · 대시보드 읽기", "조, 방, 본사 임직원, 설문 집계"], ["타임테이블", "읽고 고칠 수 있는지"], ["정리", "테스트 기록 지우기"]];
+const add = (n, d, href) => { const e = document.createElement(href ? "a" : "div"); e.textContent = n; const x = document.createElement("small"); x.textContent = d; e.append(x); if (href) { e.href = href; e.target = "_blank"; e.rel = "noopener"; } else e.className = "off"; $("#links").append(e); };
+add("타임테이블(안)", "해당부서와 함께 고치는 페이지", "timetable.html");
+add("사전 설문 응답 대시보드", "업무지원과 RM(설계사) 응답 현황", "dashboard.html");
+add("RM 업무지원 워크숍 시트", "명단, 현황, 응답 · 권한이 있는 사람만", SHEET);
+add("사전 설문 · 업무지원", "준비 중 · 1/4(월) 시작"); add("사전 설문 · RM(설계사)", "준비 중"); add("진행 화면", "준비 중"); add("조별 사진 · 한줄다짐 · 만족도", "준비 중");
+const STEPS = [["연결", "시트의 저장 코드가 응답하는지"], ["사전 설문 저장", "업무지원, RM(설계사) 테스트 응답 1건씩"], ["조별 사진 저장", "1조로 테스트 사진 1장"], ["한줄다짐 저장", "테스트 다짐 1건"], ["만족도 저장", "테스트 응답 1건"], ["응답 읽기", "사진, 다짐, 만족도 수"], ["명단 · 대시보드 읽기", "조, 방, 본사 임직원, 설문 집계"], ["타임테이블", "읽고 고칠 수 있는지"], ["정리", "테스트 기록 지우기"]];
 $("#steps").innerHTML = STEPS.map((s, k) => `<li id="st${k}"><i>${k + 1}</i><div><b>${s[0]}</b><small>${s[1]}</small></div></li>`).join("");
 function mark(k, c, note) { const li = $("#st" + k); li.className = c; li.querySelector("i").textContent = { ok: "✓", err: "✗", run: "…" }[c] || k + 1; if (note) li.querySelector("small").textContent = note; }
 function img() { const c = document.createElement("canvas"); c.width = 800; c.height = 500; const g = c.getContext("2d"); g.fillStyle = "#FFF1D6"; g.fillRect(0, 0, 800, 500); g.fillStyle = "#1E1E1C"; g.font = "bold 44px sans-serif"; g.fillText("연결 점검용 테스트 사진", 60, 120); return c.toDataURL("image/jpeg", .8); }
-const need = r => { if (!r.ok) throw new Error({ key: "화면 열쇠를 먼저 넣어 주세요", full: "1조 사진이 이미 3장입니다", closed: "응답 받기가 닫혀 있습니다" }[r.error] || r.error || "실패"); return r; };
+const need = r => { if (!r.ok) throw new Error({ key: "시트의 열쇠가 페이지와 다릅니다", full: "1조 사진이 이미 3장입니다", closed: "응답 받기가 닫혀 있습니다" }[r.error] || r.error || "실패"); return r; };
 $("#run").onclick = async () => {
   $("#run").disabled = true; $("#sum").textContent = ""; STEPS.forEach((s, k) => mark(k, "", s[1]));
-  const id = "TEST-" + Date.now().toString(36), k = { key: KEY }; let ok = 0;
+  const id = "TEST-" + Date.now().toString(36); let ok = 0;
   const step = async (n, fn) => { mark(n, "run"); try { mark(n, "ok", await fn()); ok++; } catch (e) { mark(n, "err", String(e.message || e)); } };
-  await step(0, async () => { const r = need(await apiGet({ type: "ping" })); if (!(r.version >= 3)) throw new Error("예전 코드입니다. 새 Code.gs를 붙여 넣고 배포 관리에서 새 버전으로 배포해 주세요"); return `정상 · 사전 설문 ${r.open.pre ? "받는 중" : "닫힘"} · 현장 응답 ${r.open.live ? "받는 중" : "닫힘"}`; });
+  await step(0, async () => { const r = need(await apiGet({ type: "ping" })); if (!(r.version >= 4)) throw new Error("예전 코드입니다. 새 Code.gs를 붙여 넣고 배포 관리에서 새 버전으로 배포해 주세요"); return `정상 · 사전 설문 ${r.open.pre ? "받는 중" : "닫힘"} · 현장 응답 ${r.open.live ? "받는 중" : "닫힘"}`; });
   await step(1, async () => { for (const form of ["support", "rm"]) need(await api({ kind: "pre", form, id, row: { "연결 점검": "테스트" } })); return "업무지원, RM(설계사) 모두 저장 완료"; });
   await step(2, async () => { need(await api({ kind: "photo", id, team: 1, data: img() })); return "저장 완료"; });
   await step(3, async () => { need(await api({ kind: "pledge", id, text: "연결 점검 테스트 다짐", name: "점검" })); return "저장 완료"; });
   await step(4, async () => { need(await api({ kind: "survey", id, row: { "연결 점검": "테스트" } })); return "저장 완료"; });
-  await step(5, async () => { const p = need(await apiGet({ type: "photos", team: 1, ...k })), d = need(await apiGet({ type: "pledges", ...k })); if (!p.items.length || !d.items.length) throw new Error("테스트 기록을 읽지 못했습니다"); return `1조 사진 ${p.items.length}장, 다짐 ${d.items.length}건`; });
-  await step(6, async () => { const t = need(await apiGet({ type: "teams", ...k })), r = need(await apiGet({ type: "rooms", ...k })), s = need(await apiGet({ type: "staff", ...k })); need(await apiGet({ type: "dash", ...k })); return `조 배정 ${t.items.reduce((a, x) => a + x.names.length, 0)}명, 방 ${r.items.length}개, 저녁 본사 임직원 ${s.items.length}명`; });
-  await step(7, async () => `${need(await api({ kind: "plan", op: "test", ...k })).count}줄 확인`);
+  await step(5, async () => { const r = need(await apiGet({ type: "status" })), n = Object.values(r.photos).reduce((a, x) => a + x, 0); if (!n || !r.pledges || !r.surveys) throw new Error("테스트 기록을 읽지 못했습니다"); return `사진 ${n}장, 다짐 ${r.pledges}건, 만족도 ${r.surveys}건`; });
+  await step(6, async () => { const c = need(await apiGet({ type: "counts" })); need(await apiGet({ type: "dash" })); return `조 배정 ${c.teams}명, 방 ${c.rooms}개, 저녁 본사 임직원 ${c.staff}명`; });
+  await step(7, async () => `${need(await api({ kind: "plan", op: "test", key: PLAN_KEY })).count}줄 확인`);
   await step(8, async () => `${need(await api({ kind: "cleanup" })).removed}건 삭제`);
   $("#sum").textContent = ok === STEPS.length ? "모두 통과했습니다." : `${STEPS.length - ok}개 단계를 확인해 주세요.`; $("#run").disabled = false;
 };
-links(); unlock();
 </script>
 </body>
 </html>
