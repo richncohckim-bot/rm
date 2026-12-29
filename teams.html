@@ -56,7 +56,7 @@ nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 10px}
 const $ = (s, e) => (e || document).querySelector(s), $$ = (s, e) => [...(e || document).querySelectorAll(s)];
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const hk = (location.hash.match(/k=([\w-]+)/) || [])[1]; if (hk) store("rosterKey", hk);
-const KEY = hk || store("rosterKey") || "";
+const KEY = hk || store("rosterKey") || store("screenKey") || "";
 const RK = ["차장", "과장", "대리", "주임"];
 let P = [], LOG = [], cap = 2, tab = "team", sel = null, busy = false, undo = [], fresh = [];
 const by = n => P.find(p => p.name === n), on = p => p.참석 === "O";
