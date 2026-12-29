@@ -61,9 +61,11 @@ const RK = ["차장", "과장", "대리", "주임"];
 let P = [], LOG = [], cap = 2, tab = "team", sel = null, busy = false, undo = [], fresh = [];
 const by = n => P.find(p => p.name === n), on = p => p.참석 === "O";
 const site = p => (p.dept.match(/\(([^)]+)\)$/) || [])[1] || "", part = p => p.dept.replace(/\s*\([^)]*\)$/, "").replace(/^RM/, "").replace(/(파트|실)$/, "");
+const ORD = ["그룹장", "팀장", "부장", ...RK, "사원"], lv = p => { const i = ORD.indexOf(p.rank); return i < 0 ? 99 : i; };
+const byRank = (a, b) => lv(a) - lv(b) || ko(a.name, b.name);          // 나열 순서: 직급 > 이름
 const ko = (a, b) => a.localeCompare(b, "ko", { numeric: true }), st = (t, bad) => { $("#st").textContent = t; $("#st").className = bad ? "bad" : ""; };
 const roomName = r => /^\d{1,2}$/.test(r) ? r + "번 방" : /^\d{3,}$/.test(r) ? r + "호" : r;
-const inTeam = t => P.filter(p => p.조 === String(t) && on(p)).sort((a, b) => ko(a.name, b.name)), inRoom = r => P.filter(p => p.방 === r);
+const inTeam = t => P.filter(p => p.조 === String(t) && on(p)).sort(byRank), inRoom = r => P.filter(p => p.방 === r);
 
 const row = (p, extra = "") => `<button class="p${sel === p.name ? " on" : ""}${fresh.includes(p.name) ? " new" : ""}" data-p="${esc(p.name)}" draggable="true"><b>${esc(p.name)}</b>${p.sex === "남" ? "<i>남</i>" : ""}<span>${esc([part(p), site(p)].filter(Boolean).join("·"))}</span>${p.rank ? `<em class="k${esc(p.rank)}">${esc(p.rank)}</em>` : "<em></em>"}${extra}</button>`;
 function warn(l) {
@@ -72,7 +74,7 @@ function warn(l) {
   if (l.length > 8) w.push("한 테이블 8석을 넘습니다"); return w;
 }
 function draw() {
-  const s = sel && by(sel), team = P.filter(p => p.kind === "참여자"), un = team.filter(p => on(p) && !p.조), wait = P.filter(p => !on(p)), ob = P.filter(p => p.kind === "참관자" && on(p));
+  const s = sel && by(sel), team = P.filter(p => p.kind === "참여자"), un = team.filter(p => on(p) && !p.조), wait = P.filter(p => !on(p)), ob = P.filter(p => p.kind === "참관자" && on(p)).sort(byRank);
   document.body.classList.toggle("pick", !!s);
   $("#how").textContent = tab === "team" ? "이름을 누른 뒤 바꿀 사람을 누르면 서로 자리를 바꿉니다. ‘여기로’를 누르면 그 조로 옮깁니다. 끌어다 놓아도 됩니다." : "이름을 누른 뒤 바꿀 사람을 누르면 방을 서로 바꿉니다. 방 이름을 누르면 호텔 방 번호를 적을 수 있습니다.";
   $("#sum").innerHTML = [["참여자", team.filter(on).length + "명"], ["참관자", ob.length + "명"], ["남 / 여", P.filter(p => on(p) && p.sex === "남").length + " / " + P.filter(p => on(p) && p.sex === "여").length], ["조 미정", un.length + "명"], ["방 미정", P.filter(p => on(p) && !p.방).length + "명"], ["참석 미정·불참", wait.length + "명"]].map(x => `<span>${x[0]}<b>${x[1]}</b></span>`).join("");
@@ -80,7 +82,7 @@ function draw() {
   if (tab === "team") $("#view").innerHTML = `<div class="g">${Array.from({ length: TEAMS }, (_, i) => { const t = i + 1, l = inTeam(t), can = s && s.kind === "참여자" && s.조 !== String(t); return `<div class="c${can ? " can" : ""}" data-team="${t}"><h2>${t}조 <small>${l.length}명</small><button class="go" data-go="${t}">여기로</button></h2>${l.map(p => row(p)).join("")}<div class="f">${RK.map(r => [r, l.filter(p => p.rank === r).length]).filter(x => x[1]).map(x => x.join(" ")).join(" · ") || "비어 있음"}${warn(l).map(w => `<u>${esc(w)}</u>`).join("")}</div></div>`; }).join("")}</div>` + etc;
   else {
     const R = [...new Set(P.map(p => p.방).filter(Boolean))].sort(ko), nums = R.map(Number); if (nums.every(n => n > 0 && n < 100)) R.push(String(Math.max(0, ...nums) + 1));
-    $("#view").innerHTML = `<div class="g rm">${R.map(r => { const l = inRoom(r).sort((a, b) => ko(a.name, b.name)), can = s && s.방 !== r && l.length < cap; return `<div class="c${can ? " can" : ""}${l.some(p => p.sex === "남") ? " m" : ""}" data-room="${esc(r)}"><h2><input value="${esc(roomName(r))}" data-rn="${esc(r)}" maxlength="10" aria-label="${esc(roomName(r))} 이름 고치기" ${l.length ? "" : "disabled"}><button class="go" data-go="${esc(r)}">여기로</button></h2>${l.map(p => row(p)).join("")}${Array(Math.max(0, cap - l.length)).fill(`<div class="empty">빈자리</div>`).join("")}</div>`; }).join("")}</div>` + (P.some(p => !p.방) ? `<div class="etc" style="grid-template-columns:1fr"><div class="c"><h2>방이 없는 사람</h2>${P.filter(p => !p.방).map(p => row(p, `<em style="grid-column:5;background:#F9DAD4;color:#96301F">${on(p) ? "방 미정" : p.참석 === "X" ? "불참" : "참석 미정"}</em>`)).join("")}</div></div>` : "");
+    $("#view").innerHTML = `<div class="g rm">${R.map(r => { const l = inRoom(r).sort(byRank), can = s && s.방 !== r && l.length < cap; return `<div class="c${can ? " can" : ""}${l.some(p => p.sex === "남") ? " m" : ""}" data-room="${esc(r)}"><h2><input value="${esc(roomName(r))}" data-rn="${esc(r)}" maxlength="10" aria-label="${esc(roomName(r))} 이름 고치기" ${l.length ? "" : "disabled"}><button class="go" data-go="${esc(r)}">여기로</button></h2>${l.map(p => row(p)).join("")}${Array(Math.max(0, cap - l.length)).fill(`<div class="empty">빈자리</div>`).join("")}</div>`; }).join("")}</div>` + (P.some(p => !p.방) ? `<div class="etc" style="grid-template-columns:1fr"><div class="c"><h2>방이 없는 사람</h2>${P.filter(p => !p.방).map(p => row(p, `<em style="grid-column:5;background:#F9DAD4;color:#96301F">${on(p) ? "방 미정" : p.참석 === "X" ? "불참" : "참석 미정"}</em>`)).join("")}</div></div>` : "");
   }
   $("#log").innerHTML = LOG.map(l => `<li><time>${esc(l[0])}</time><b>${esc(l[3])}</b> ${esc(l[4])} ${esc(l[5] || "없음")} → ${esc(l[6] || "없음")}${l[1] ? " · " + esc(l[1]) : ""}</li>`).join("") || "<li>아직 수정한 내용이 없습니다</li>";
   $("#undo").disabled = !undo.length || busy;

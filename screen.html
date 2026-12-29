@@ -104,7 +104,7 @@ h1{font-size:128px;line-height:1.12;font-weight:700;letter-spacing:-3px}h2{font-
 </head>
 <body>
 <div id="stage"></div><div id="blk" hidden></div><div id="note" hidden></div><div id="over" hidden></div>
-<div id="hud"><button data-k="prev" aria-label="이전">◀</button><span id="pos"></span><button data-k="next" aria-label="다음">▶</button><button data-k="g">목록 G</button><button data-k="n">메모 N</button><button data-k="m" id="snd"></button><button data-k="p">발표자 창 P</button><button data-k="h">준비 표시 H</button><button data-k="b">검은 화면 B</button><button data-k="f">전체 화면 F</button><button data-k="key" id="kst"></button><span id="ver">v1229-1142</span></div>
+<div id="hud"><button data-k="prev" aria-label="이전">◀</button><span id="pos"></span><button data-k="next" aria-label="다음">▶</button><button data-k="g">목록 G</button><button data-k="n">메모 N</button><button data-k="m" id="snd"></button><button data-k="p">발표자 창 P</button><button data-k="h">준비 표시 H</button><button data-k="b">검은 화면 B</button><button data-k="f">전체 화면 F</button><button data-k="key" id="kst"></button><span id="ver">v1229-1147</span></div>
 <script>
 "use strict";
 const $ = s => document.querySelector(s), Q = new URLSearchParams(location.search), DEMO = Q.has("demo");
@@ -129,10 +129,16 @@ const names = () => D.teams ? D.teams.flatMap(t => t.names) : [];
 const headcount = () => names().length || 68;
 
 async function get(p) { const r = await apiGet(p); if (!r.ok) throw new Error(r.error); return r; }
+/* 조별 이름은 직급 > 이름 순. 직급은 명단에서 읽고 화면에는 이름만 보임 */
+const RANK = ["차장", "과장", "대리", "주임", "사원"], lv = x => (RANK.indexOf(x.rank) + 1) || 99;
+async function getTeams(k) {
+  try { const r = await get({ type: "roster", key: k }); return { items: Array.from({ length: TEAMS }, (_, i) => ({ team: i + 1, names: r.items.filter(x => x.kind === "참여자" && x.참석 === "O" && x.조 === String(i + 1)).sort((a, b) => lv(a) - lv(b) || a.name.localeCompare(b.name, "ko")).map(x => x.name) })) }; }
+  catch (e) { return get({ type: "teams", key: k }); }
+}
 async function load() {
   const k = store("screenKey");
   const jobs = [get({ type: "plan", key: PLAN_KEY }).then(r => { if (r.items.length) D.plan = keep("plan", r.items); }), get({ type: "dash" }).then(r => { if (!DEMO) D.dash = r; })];
-  if (k) for (const t of ["teams", "rooms", "staff"]) jobs.push(get({ type: t, key: k }).then(r => { const has = t === "teams" ? r.items.some(x => x.names.length) : r.items.length; D[t] = keep(t, has ? r.items : null); D.keyOk = true; }).catch(e => { if (e.message === "key") D.keyOk = false; }));
+  if (k) for (const t of ["teams", "rooms", "staff"]) jobs.push((t === "teams" ? getTeams(k) : get({ type: t, key: k })).then(r => { const has = t === "teams" ? r.items.some(x => x.names.length) : r.items.length; D[t] = keep(t, has ? r.items : null); D.keyOk = true; }).catch(e => { if (e.message === "key") D.keyOk = false; }));
   await Promise.allSettled(jobs); if (document.activeElement.tagName !== "INPUT") draw(true); hud();
 }
 
