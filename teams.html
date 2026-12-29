@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>RM 업무지원 워크숍 조 배치 · 객실(안)</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<script src="config.js"></script>
+<style>
+:root{--or:#FFA500;--ink:#1E1E1C;--mu:#5A5A55;--ln:#D9D5CB;--oi:#9A5B00}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+body{font-family:"IBM Plex Sans KR",sans-serif;background:#F7F6F3;color:var(--ink);word-break:keep-all;border-left:12px solid var(--or);min-height:100vh;padding:clamp(16px,2.6vh,30px) clamp(12px,2.4vw,44px) 130px;font-size:16px;line-height:1.45}
+button,input{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:1px}
+header{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;justify-content:space-between}h1{font-size:clamp(23px,2vw,34px);letter-spacing:-.5px}header p{color:var(--mu)}
+nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 10px}
+.bt{font-weight:600;height:42px;padding:0 18px;border-radius:999px;border:1px solid #BDB8AC;background:#fff;white-space:nowrap}.bt:disabled{opacity:.45;cursor:default}.bt[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.right{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.who{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mu)}.who input{width:8em;height:42px;border:1px solid #BDB8AC;border-radius:8px;background:#fff;padding:0 12px;color:var(--ink)}
+.bar{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;font-size:15px;color:var(--mu);margin-bottom:14px}#st.bad{color:#B3261E;font-weight:600}
+.sum{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.sum span{background:#fff;border:1px solid var(--ln);border-radius:8px;padding:5px 12px;font-size:15px}.sum b{margin-left:6px}
+.g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.c{background:#fff;border:1px solid #CFCABF;border-top:6px solid var(--or);border-radius:12px;display:flex;flex-direction:column;min-width:0}
+.c h2{font-size:20px;display:flex;align-items:center;gap:8px;padding:10px 12px 8px}.c h2 small{font-size:14px;font-weight:400;color:var(--mu)}
+.go{margin-left:auto;height:32px;padding:0 12px;border:0;border-radius:999px;background:var(--or);font-weight:700;font-size:14px;visibility:hidden}.pick .can .go{visibility:visible}.pick .can{box-shadow:0 0 0 2px var(--or)}
+.p{width:100%;min-height:42px;border:0;border-top:1px solid #ECE9E2;background:none;display:grid;grid-template-columns:auto auto 1fr auto;gap:0 6px;align-items:center;padding:4px 12px;text-align:left}
+.p b{font-size:16px;white-space:nowrap}.p i{font-style:normal;font-size:12px;font-weight:700;background:#3F5468;color:#fff;border-radius:4px;padding:0 5px}.p span{grid-column:3;text-align:right;font-size:13px;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p em{grid-column:4;font-style:normal;font-size:13px;font-weight:700;border-radius:99px;padding:1px 9px;white-space:nowrap}
+.k차장,.k그룹장,.k팀장{background:var(--ink);color:var(--or)}.k과장{background:var(--or)}.k대리{background:#FBEBCB;color:#7A4700}.k주임{background:#ECE9E2;color:#5A5A55}
+.p:hover{background:#FFFAF0}.p.on{background:var(--ink);color:#fff}.p.on span{color:#D6D2C8}.p.new{background:#FFE9BD}
+.f{margin-top:auto;background:#F7F6F3;border-radius:0 0 11px 11px;font-size:14px;font-weight:600;text-align:center;padding:7px 8px;border-top:1px solid #ECE9E2}.f u{display:block;text-decoration:none;color:#A3341F;font-size:13px}
+.etc{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.etc .c{border-top-color:#8A8780}.etc .p{grid-template-columns:auto auto 1fr auto auto}.etc p{padding:10px 12px;color:var(--mu);border-top:1px solid #ECE9E2}
+.rm{grid-template-columns:repeat(4,minmax(0,1fr))}.rm .c{border-top-width:4px}.rm .c h2{font-size:17px;padding:6px 12px}.rm .m{background:#F1F5F8}.rm .c h2 input{width:6.5em;height:32px;border:1px solid transparent;border-radius:7px;background:transparent;font-weight:700;padding:0 6px;margin-left:-6px}.rm .c h2 input:hover,.rm .c h2 input:focus{border-color:#BDB8AC;background:#fff}
+.empty{min-height:42px;border-top:1px solid #ECE9E2;color:#77736A;padding:9px 12px;font-size:15px}
+#act{position:fixed;left:12px;right:0;bottom:0;background:var(--ink);color:#fff;padding:14px clamp(12px,2.4vw,44px);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;z-index:5}#act b{color:var(--or)}#act .bt{color:var(--ink);border:0}#act .bt.q{background:#45453F;color:#fff}#act div:last-child{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.log{margin-top:22px;background:#fff;border:1px solid var(--ln);border-radius:12px;padding:12px 16px}.log summary{cursor:pointer;font-weight:600}.log li{list-style:none;border-top:1px solid #ECE9E2;padding:7px 0;font-size:15px}.log li:first-child{margin-top:10px}.log time{color:var(--mu);margin-right:10px}
+.box{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:20px;margin-top:14px}
+@media(max-width:1500px){.g{grid-template-columns:repeat(4,minmax(0,1fr))}.rm{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:1180px){.g{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:900px){.g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){body{border-left-width:6px;padding-bottom:190px}.g,.etc{grid-template-columns:minmax(0,1fr)}.right{margin-left:0;width:100%}#act{left:6px}#act div:last-child{margin-left:0;width:100%}#act .bt{flex:1}}
+@media print{@page{size:A4 landscape;margin:9mm}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{border:0;padding:0;background:#fff;font-size:11px}nav,.bar,#act,.log,.go,.sum{display:none!important}header{margin-bottom:8px}h1{font-size:19px}.g{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.rm{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.c{break-inside:avoid;border-top-width:4px}.c h2{font-size:14px;padding:5px 8px 3px}.c h2 small{font-size:10px}.p{min-height:0;padding:3px 8px}.p b{font-size:12px}.p span{font-size:9px}.p em,.p i{font-size:9px;padding:0 5px}.f{font-size:10px;padding:3px}.f u{font-size:9px}.rm .c h2{padding:1px 8px;font-size:11px}.rm .p{padding:1px 8px}.rm .c h2 input{height:18px}.empty{min-height:0;padding:1px 8px;font-size:10px}.etc{margin-top:7px;gap:7px}.etc p{padding:3px 8px}}
+</style>
+</head>
+<body>
+<header><h1>RM 업무지원 워크숍 조 배치 · 객실(안)</h1><p>2027. 1. 23.(토) ~ 24.(일) · 보코 서울 명동</p></header>
+<div id="msg" class="box">불러오는 중입니다.</div>
+<main id="app" hidden>
+  <nav><button class="bt" data-tab="team" aria-pressed="true">조 배치</button><button class="bt" data-tab="room" aria-pressed="false">객실</button>
+    <div class="right"><label class="who">내 이름 <input id="who" maxlength="20" autocomplete="off"></label><button class="bt" id="undo" disabled>방금 한 것 되돌리기</button><button class="bt" id="pr">인쇄</button></div></nav>
+  <div class="bar"><span id="how"></span><span id="st" role="status"></span></div>
+  <div class="sum" id="sum"></div><div id="view"></div>
+  <details class="log"><summary>수정 기록</summary><ul id="log"></ul></details>
+</main>
+<div id="act" hidden><div id="at"></div><div id="ab"></div></div>
+<script>
+const $ = (s, e) => (e || document).querySelector(s), $$ = (s, e) => [...(e || document).querySelectorAll(s)];
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const hk = (location.hash.match(/k=([\w-]+)/) || [])[1]; if (hk) store("rosterKey", hk);
+const KEY = hk || store("rosterKey") || "";
+const RK = ["차장", "과장", "대리", "주임"];
+let P = [], LOG = [], cap = 2, tab = "team", sel = null, busy = false, undo = [], fresh = [];
+const by = n => P.find(p => p.name === n), on = p => p.참석 === "O";
+const site = p => (p.dept.match(/\(([^)]+)\)$/) || [])[1] || "", part = p => p.dept.replace(/\s*\([^)]*\)$/, "").replace(/^RM/, "").replace(/(파트|실)$/, "");
+const ko = (a, b) => a.localeCompare(b, "ko", { numeric: true }), st = (t, bad) => { $("#st").textContent = t; $("#st").className = bad ? "bad" : ""; };
+const roomName = r => /^\d{1,2}$/.test(r) ? r + "번 방" : /^\d{3,}$/.test(r) ? r + "호" : r;
+const inTeam = t => P.filter(p => p.조 === String(t) && on(p)).sort((a, b) => ko(a.name, b.name)), inRoom = r => P.filter(p => p.방 === r);
+
+const row = (p, extra = "") => `<button class="p${sel === p.name ? " on" : ""}${fresh.includes(p.name) ? " new" : ""}" data-p="${esc(p.name)}" draggable="true"><b>${esc(p.name)}</b>${p.sex === "남" ? "<i>남</i>" : ""}<span>${esc([part(p), site(p)].filter(Boolean).join("·"))}</span>${p.rank ? `<em class="k${esc(p.rank)}">${esc(p.rank)}</em>` : "<em></em>"}${extra}</button>`;
+function warn(l) {
+  const w = [], pairs = (f, skip) => { const m = {}; l.forEach(p => { const k = f(p); if (k && k !== skip) (m[k] = m[k] || []).push(p.name); }); return Object.entries(m).filter(x => x[1].length > 1); };
+  pairs(p => p.방).forEach(x => w.push("같은 방: " + x[1].join(", "))); pairs(site, "본사").forEach(x => w.push(`같은 근무지(${x[0]}): ` + x[1].join(", ")));
+  if (l.length > 8) w.push("한 테이블 8석을 넘습니다"); return w;
+}
+function draw() {
+  const s = sel && by(sel), team = P.filter(p => p.kind === "참여자"), un = team.filter(p => on(p) && !p.조), wait = P.filter(p => !on(p)), ob = P.filter(p => p.kind === "참관자" && on(p));
+  document.body.classList.toggle("pick", !!s);
+  $("#how").textContent = tab === "team" ? "이름을 누른 뒤 바꿀 사람을 누르면 서로 자리를 바꿉니다. ‘여기로’를 누르면 그 조로 옮깁니다. 끌어다 놓아도 됩니다." : "이름을 누른 뒤 바꿀 사람을 누르면 방을 서로 바꿉니다. 방 이름을 누르면 호텔 방 번호를 적을 수 있습니다.";
+  $("#sum").innerHTML = [["참여자", team.filter(on).length + "명"], ["참관자", ob.length + "명"], ["남 / 여", P.filter(p => on(p) && p.sex === "남").length + " / " + P.filter(p => on(p) && p.sex === "여").length], ["조 미정", un.length + "명"], ["방 미정", P.filter(p => on(p) && !p.방).length + "명"], ["참석 미정·불참", wait.length + "명"]].map(x => `<span>${x[0]}<b>${x[1]}</b></span>`).join("");
+  const etc = `<div class="etc"><div class="c"><h2>참관자 <small>${ob.length}명 · 조에 넣지 않음</small></h2>${ob.map(p => row(p)).join("") || "<p>참관자가 없습니다</p>"}</div><div class="c"><h2>아직 정하지 않은 사람 <small>${un.length + wait.length}명</small></h2>${un.concat(wait).map(p => row(p, `<em style="grid-column:5;background:#F9DAD4;color:#96301F">${on(p) ? "조 미정" : p.참석 === "X" ? "불참" : "참석 미정"}</em>`)).join("") || "<p>모두 정해졌습니다</p>"}</div></div>`;
+  if (tab === "team") $("#view").innerHTML = `<div class="g">${Array.from({ length: TEAMS }, (_, i) => { const t = i + 1, l = inTeam(t), can = s && s.kind === "참여자" && s.조 !== String(t); return `<div class="c${can ? " can" : ""}" data-team="${t}"><h2>${t}조 <small>${l.length}명</small><button class="go" data-go="${t}">여기로</button></h2>${l.map(p => row(p)).join("")}<div class="f">${RK.map(r => [r, l.filter(p => p.rank === r).length]).filter(x => x[1]).map(x => x.join(" ")).join(" · ") || "비어 있음"}${warn(l).map(w => `<u>${esc(w)}</u>`).join("")}</div></div>`; }).join("")}</div>` + etc;
+  else {
+    const R = [...new Set(P.map(p => p.방).filter(Boolean))].sort(ko), nums = R.map(Number); if (nums.every(n => n > 0 && n < 100)) R.push(String(Math.max(0, ...nums) + 1));
+    $("#view").innerHTML = `<div class="g rm">${R.map(r => { const l = inRoom(r).sort((a, b) => ko(a.name, b.name)), can = s && s.방 !== r && l.length < cap; return `<div class="c${can ? " can" : ""}${l.some(p => p.sex === "남") ? " m" : ""}" data-room="${esc(r)}"><h2><input value="${esc(roomName(r))}" data-rn="${esc(r)}" maxlength="10" aria-label="${esc(roomName(r))} 이름 고치기" ${l.length ? "" : "disabled"}><button class="go" data-go="${esc(r)}">여기로</button></h2>${l.map(p => row(p)).join("")}${Array(Math.max(0, cap - l.length)).fill(`<div class="empty">빈자리</div>`).join("")}</div>`; }).join("")}</div>` + (P.some(p => !p.방) ? `<div class="etc" style="grid-template-columns:1fr"><div class="c"><h2>방이 없는 사람</h2>${P.filter(p => !p.방).map(p => row(p, `<em style="grid-column:5;background:#F9DAD4;color:#96301F">${on(p) ? "방 미정" : p.참석 === "X" ? "불참" : "참석 미정"}</em>`)).join("")}</div></div>` : "");
+  }
+  $("#log").innerHTML = LOG.map(l => `<li><time>${esc(l[0])}</time><b>${esc(l[3])}</b> ${esc(l[4])} ${esc(l[5] || "없음")} → ${esc(l[6] || "없음")}${l[1] ? " · " + esc(l[1]) : ""}</li>`).join("") || "<li>아직 수정한 내용이 없습니다</li>";
+  $("#undo").disabled = !undo.length || busy;
+  $("#act").hidden = !s;
+  if (s) {
+    $("#at").innerHTML = `<b>${esc(s.name)}</b> ${esc(s.rank)} 선택됨 · ` + (!on(s) ? "참석이 정해지면 아래 단추를 눌러 주세요" : tab === "team" && s.kind === "참관자" ? "참관자는 조에 넣지 않습니다" : "바꿀 사람을 누르거나 ‘여기로’를 눌러 주세요");
+    $("#ab").innerHTML = (on(s) ? `<button class="bt q" data-at="X">참석하지 않음</button>` : `<button class="bt" data-at="O">참석으로 바꾸기</button>`) + `<button class="bt q" data-x>선택 취소</button>`;
+  }
+}
+const F = () => tab === "team" ? "조" : "방";
+const ERR = { conflict: "다른 분이 먼저 고쳤습니다. 바뀐 내용을 불러왔으니 확인 후 다시 해 주세요", full: "그 방은 이미 다 찼습니다", sex: "남녀가 같은 방이 되어 저장하지 않았습니다", key: "링크의 열쇠가 바뀌었습니다. 새 링크를 받아 주세요", gone: "명단에서 이름을 찾지 못했습니다. 바뀐 명단을 불러왔습니다" };
+function take(r) { if (r.items) { fresh = P.length ? r.items.filter(n => { const o = by(n.name); return !o || o.조 !== n.조 || o.방 !== n.방 || o.참석 !== n.참석; }).map(n => n.name) : []; P = r.items; LOG = r.log || []; cap = r.cap || 2; if (sel && !by(sel)) sel = null; if (fresh.length) setTimeout(() => { fresh = []; $$(".p.new").forEach(e => e.classList.remove("new")); }, 5000); } }
+async function send(changes, back) {
+  if (busy) return st("앞의 수정을 저장하는 중입니다", true); busy = true; st("저장하는 중");
+  const keep = P.map(p => ({ ...p })), names = changes.map(c => c.name);
+  changes.forEach(c => { const p = by(c.name); p[c.field] = c.value; if (c.field === "참석" && c.value !== "O") p.조 = p.방 = ""; }); sel = null; fresh = names; draw();
+  try {
+    const r = await api({ kind: "roster", key: KEY, who: $("#who").value.trim(), changes });
+    if (!r.ok) { P = keep; take(r); st(ERR[r.error] || "저장하지 못했습니다. 다시 해 주세요", true); }
+    else { take(r); fresh = names; if (!back) undo.push(changes.flatMap(c => { const o = keep.find(p => p.name === c.name); const l = [{ name: c.name, field: c.field, base: c.value, value: c.base }]; if (c.field === "참석") for (const f of ["조", "방"]) if (o[f]) l.push({ name: c.name, field: f, base: "", value: o[f] }); return l; })); st("저장했습니다"); }
+  } catch (e) { P = keep; st("인터넷 연결을 확인하고 다시 해 주세요", true); }
+  busy = false; draw();
+}
+function move(to) { const p = by(sel), f = F(); if (!p || p[f] === to) return; if (!on(p)) return st("먼저 ‘참석으로 바꾸기’를 눌러 주세요", true); if (f === "조" && p.kind === "참관자") return st("참관자는 조에 넣지 않습니다", true); send([{ name: p.name, field: f, base: p[f], value: to }]); }
+function swap(n) {
+  const a = by(sel), b = by(n), f = F(); if (!a || !b || a === b) return;
+  if (!on(a) || !on(b)) { sel = n; return draw(); }
+  if (f === "조" && (a.kind === "참관자" || b.kind === "참관자")) { sel = n; return draw(); }
+  if (a[f] === b[f]) { sel = n; return draw(); }
+  send([{ name: a.name, field: f, base: a[f], value: b[f] }, { name: b.name, field: f, base: b[f], value: a[f] }]);
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-tab],[data-p],[data-go],[data-at],[data-x]"); if (!t) return; const d = t.dataset;
+  if (d.tab) { tab = d.tab; sel = null; $$("[data-tab]").forEach(b => b.setAttribute("aria-pressed", b === t)); draw(); }
+  else if (d.go) move(d.go); else if (d.p) { if (!sel) sel = d.p; else if (sel === d.p) sel = null; else return swap(d.p); draw(); }
+  else if ("at" in d) { const p = by(sel); send([{ name: p.name, field: "참석", base: p.참석, value: d.at }]); } else { sel = null; draw(); }
+});
+document.addEventListener("dragstart", e => { const b = e.target.closest && e.target.closest("[data-p]"); if (!b) return; sel = b.dataset.p; e.dataTransfer.setData("text/plain", sel); e.dataTransfer.effectAllowed = "move"; setTimeout(() => { document.body.classList.add("pick"); }, 0); });
+document.addEventListener("dragover", e => { if (sel && e.target.closest("[data-team],[data-room],[data-p]")) e.preventDefault(); });
+document.addEventListener("drop", e => { const p = e.target.closest("[data-p]"), c = e.target.closest("[data-team],[data-room]"); if (!sel) return; e.preventDefault(); if (p && p.dataset.p !== sel) swap(p.dataset.p); else if (c) move(c.dataset.team || c.dataset.room); });
+document.addEventListener("dragend", () => { if (!busy) { sel = null; draw(); } });
+document.addEventListener("focusin", e => { if (e.target.dataset.rn) { e.target.value = e.target.dataset.rn; e.target.select(); } });
+document.addEventListener("focusout", e => { const i = e.target; if (!i.dataset.rn) return; const a = i.dataset.rn, b = i.value.trim().replace(/(번 방|호)$/, "").trim(); if (!b || b === a) { i.value = roomName(a); return; } if (inRoom(b).length) { i.value = roomName(a); return st(roomName(b) + "은 이미 있습니다", true); } send(inRoom(a).map(p => ({ name: p.name, field: "방", base: a, value: b }))); });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.dataset.rn) e.target.blur(); if (e.key === "Escape") { sel = null; if (!busy) draw(); } });
+$("#undo").onclick = () => { const l = undo.pop(); if (!l) return; if (l.length > 1 && l[0].field === "참석") { (async () => { await send([l[0]], true); await send(l.slice(1), true); })(); } else send(l, true); };
+$("#pr").onclick = () => print(); $("#who").value = store("who") || ""; $("#who").onchange = e => store("who", e.target.value.trim());
+const idle = () => !busy && !sel && !(document.activeElement && document.activeElement.dataset.rn);
+async function load(first) {
+  try { const r = await apiGet({ type: "roster", key: KEY }); if (r.ok) { if (first || idle()) { take(r); $("#msg").hidden = true; $("#app").hidden = false; draw(); } if ($("#st").className === "bad" && first) st(""); }
+    else if (first) $("#msg").textContent = r.error === "key" ? "받으신 링크 전체를 눌러 다시 열어 주세요. 주소가 잘리면 열리지 않습니다." : "페이지를 준비하고 있습니다. 잠시 뒤 다시 열어 주세요."; }
+  catch (e) { first ? $("#msg").textContent = "불러오지 못했습니다. 인터넷 연결을 확인하고 새로 고쳐 주세요." : st("연결이 끊겼습니다. 다시 연결하는 중입니다", true); }
+}
+load(true); setInterval(() => { if (!document.hidden && idle() && P.length) load(); }, 12000);
+</script>
+</body>
+</html>

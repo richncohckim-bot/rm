@@ -37,6 +37,7 @@
 const $ = s => document.querySelector(s);
 const add = (n, d, href) => { const e = document.createElement(href ? "a" : "div"); e.textContent = n; const x = document.createElement("small"); x.textContent = d; e.append(x); if (href) { e.href = href; e.target = "_blank"; e.rel = "noopener"; } else e.className = "off"; $("#links").append(e); };
 add("타임테이블(안)", "해당부서와 함께 고치는 페이지", "timetable.html");
+add("조 배치 · 객실(안)", "전용 링크로 한 번 연 브라우저에서 열림", "teams.html");
 add("사전 설문 응답 대시보드", "업무지원과 RM(설계사) 응답 현황", "dashboard.html");
 add("사전 설문 · 업무지원", "시험용 · 1/4(월) 시작", "survey/"); add("사전 설문 · RM(설계사)", "시험용 · 1/4(월) 시작", "survey/rm.html"); add("진행 화면", "보코 LED 4:1 화면", "screen.html"); add("조별 사진 올리기", "1/23(토) 현장에서 기록 담당이 사용", "photo.html"); add("만족도 조사", "문항 확정 후 제작");
 const STEPS = [["연결", "시트의 저장 코드가 응답하는지"], ["사전 설문 저장", "업무지원, RM(설계사) 테스트 응답 1건씩"], ["조별 사진 저장", "1조로 테스트 사진 1장"], ["한줄다짐 저장", "테스트 다짐 1건"], ["만족도 저장", "테스트 응답 1건"], ["응답 읽기", "사진, 다짐, 만족도 수"], ["명단 · 대시보드 읽기", "조, 방, 본사 임직원, 설문 집계"], ["타임테이블", "읽고 고칠 수 있는지"], ["정리", "테스트 기록 지우기"]];
@@ -48,7 +49,7 @@ $("#run").onclick = async () => {
   $("#run").disabled = true; $("#sum").textContent = ""; STEPS.forEach((s, k) => mark(k, "", s[1]));
   const id = "TEST-" + Date.now().toString(36); let ok = 0;
   const step = async (n, fn) => { mark(n, "run"); try { mark(n, "ok", await fn()); ok++; } catch (e) { mark(n, "err", String(e.message || e)); } };
-  await step(0, async () => { const r = need(await apiGet({ type: "ping" })); if (!(r.version >= 4)) throw new Error("예전 코드입니다. 새 Code.gs를 붙여 넣고 배포 관리에서 새 버전으로 배포해 주세요"); return `정상 · 사전 설문 ${r.open.pre ? "받는 중" : "닫힘"} · 현장 응답 ${r.open.live ? "받는 중" : "닫힘"}`; });
+  await step(0, async () => { const r = need(await apiGet({ type: "ping" })); if (!(r.version >= 5)) throw new Error("예전 코드입니다. 새 Code.gs를 붙여 넣고 배포 관리에서 새 버전으로 배포해 주세요"); return `정상 · 사전 설문 ${r.open.pre ? "받는 중" : "닫힘"} · 현장 응답 ${r.open.live ? "받는 중" : "닫힘"}`; });
   await step(1, async () => { for (const form of ["support", "rm"]) need(await api({ kind: "pre", form, id, row: { "연결 점검": "테스트" } })); return "업무지원, RM(설계사) 모두 저장 완료"; });
   await step(2, async () => { need(await api({ kind: "photo", id, team: 1, data: img() })); return "저장 완료"; });
   await step(3, async () => { need(await api({ kind: "pledge", id, text: "연결 점검 테스트 다짐", name: "점검" })); return "저장 완료"; });
