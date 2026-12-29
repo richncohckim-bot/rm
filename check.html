@@ -38,7 +38,7 @@ const $ = s => document.querySelector(s);
 const add = (n, d, href) => { const e = document.createElement(href ? "a" : "div"); e.textContent = n; const x = document.createElement("small"); x.textContent = d; e.append(x); if (href) { e.href = href; e.target = "_blank"; e.rel = "noopener"; } else e.className = "off"; $("#links").append(e); };
 add("타임테이블(안)", "해당부서와 함께 고치는 페이지", "timetable.html");
 add("사전 설문 응답 대시보드", "업무지원과 RM(설계사) 응답 현황", "dashboard.html");
-add("사전 설문 · 업무지원", "시험용 · 1/4(월) 시작", "survey/"); add("사전 설문 · RM(설계사)", "시험용 · 1/4(월) 시작", "survey/rm.html"); add("진행 화면", "보코 LED 4:1 화면", "screen.html"); add("조별 사진 올리기", "1/23(토) 현장에서 조장이 사용", "photo.html"); add("만족도 조사", "문항 확정 후 제작");
+add("사전 설문 · 업무지원", "시험용 · 1/4(월) 시작", "survey/"); add("사전 설문 · RM(설계사)", "시험용 · 1/4(월) 시작", "survey/rm.html"); add("진행 화면", "보코 LED 4:1 화면", "screen.html"); add("조별 사진 올리기", "1/23(토) 현장에서 기록 담당이 사용", "photo.html"); add("만족도 조사", "문항 확정 후 제작");
 const STEPS = [["연결", "시트의 저장 코드가 응답하는지"], ["사전 설문 저장", "업무지원, RM(설계사) 테스트 응답 1건씩"], ["조별 사진 저장", "1조로 테스트 사진 1장"], ["한줄다짐 저장", "테스트 다짐 1건"], ["만족도 저장", "테스트 응답 1건"], ["응답 읽기", "사진, 다짐, 만족도 수"], ["명단 · 대시보드 읽기", "조, 방, 본사 임직원, 설문 집계"], ["타임테이블", "읽고 고칠 수 있는지"], ["정리", "테스트 기록 지우기"]];
 $("#steps").innerHTML = STEPS.map((s, k) => `<li id="st${k}"><i>${k + 1}</i><div><b>${s[0]}</b><small>${s[1]}</small></div></li>`).join("");
 function mark(k, c, note) { const li = $("#st" + k); li.className = c; li.querySelector("i").textContent = { ok: "✓", err: "✗", run: "…" }[c] || k + 1; if (note) li.querySelector("small").textContent = note; }
