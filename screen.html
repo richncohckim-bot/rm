@@ -104,7 +104,7 @@ h1{font-size:128px;line-height:1.12;font-weight:700;letter-spacing:-3px}h2{font-
 </head>
 <body>
 <div id="stage"></div><div id="blk" hidden></div><div id="note" hidden></div><div id="over" hidden></div>
-<div id="hud"><button data-k="prev" aria-label="이전">◀</button><span id="pos"></span><button data-k="next" aria-label="다음">▶</button><button data-k="g">목록 G</button><button data-k="n">메모 N</button><button data-k="m" id="snd"></button><button data-k="p">발표자 창 P</button><button data-k="h">준비 표시 H</button><button data-k="b">검은 화면 B</button><button data-k="f">전체 화면 F</button><button data-k="key" id="kst"></button><span id="ver">v1229-1147</span></div>
+<div id="hud"><button data-k="prev" aria-label="이전">◀</button><span id="pos"></span><button data-k="next" aria-label="다음">▶</button><button data-k="g">목록 G</button><button data-k="n">메모 N</button><button data-k="m" id="snd"></button><button data-k="p">발표자 창 P</button><button data-k="h">준비 표시 H</button><button data-k="b">검은 화면 B</button><button data-k="f">전체 화면 F</button><button data-k="key" id="kst"></button><span id="ver">v1231-0910</span></div>
 <script>
 "use strict";
 const $ = s => document.querySelector(s), Q = new URLSearchParams(location.search), DEMO = Q.has("demo");
@@ -192,9 +192,9 @@ function bgm() {
 setInterval(bgm, 500);
 
 /* ---------- 설문 비교 ---------- */
-const PAIR = [["22-1", "3-1", "협업이 원활하다"], ["22-2", "3-3", "설계사가 업무지원의 역할과 범위를 이해한다"], ["22-3", "3-2", "업무지원이 설계사의 영업 상황을 이해한다"], ["22-4", "3-4", "업무지원이 결정할 수 없는 부분을 설계사가 안다"], ["22-5", "3-5", "업무지원이 지연·보완 사유를 충분히 설명한다"], ["22-6", "3-6", "서로 존중하는 태도로 소통한다"]];
+const PAIR = [["21-1", "2-1", "협업이 원활하다"], ["21-2", "2-3", "설계사가 업무지원의 역할과 범위를 이해한다"], ["21-3", "2-2", "업무지원이 설계사의 영업 상황을 이해한다"], ["21-4", "2-4", "업무지원이 결정할 수 없는 부분을 설계사가 안다"], ["21-5", "2-5", "업무지원이 지연·보완 사유를 충분히 설명한다"], ["21-6", "2-6", "서로 존중하는 태도로 소통한다"]];
 const HARD = "서류·정보 누락으로 다시 주고받는 일|촉박한 요청·마감 일정|진행 상황·처리 결과 공유 부족|보완·지연 사유를 잘 모름(설명 부족)|보험사·전산 사유의 지연|같은 내용의 반복 문의·안내|연락·응답 지연|누구에게 물어야 할지 모름(책임 소재)|기준·안내가 사람마다 다름|감정적 대립·태도".split("|");
-if (DEMO) { const o = a => ({ 1: a[0], 2: a[1], 3: a[2], 4: a[3], 5: a[4] }), cnt = k => Object.fromEntries(HARD.map((h, i) => [h, 6 + (i * k) % 29])); D.dash = { support: { count: 60, items: PAIR.map((p, i) => ({ q: p[0] + ". ", counts: o([[6, 14, 20, 14, 6], [12, 20, 16, 9, 3], [3, 8, 18, 22, 9], [18, 20, 12, 7, 3], [4, 9, 20, 19, 8], [2, 6, 17, 24, 11]][i]) })).concat({ q: "1. ", counts: { "1년 미만": 8, "1년 이상 3년 미만": 17, "3년 이상 5년 미만": 14, "5년 이상 10년 미만": 12, "10년 이상": 9 } }, { q: "23. ", answered: 60, counts: cnt(7) }) }, rm: { count: 120, items: PAIR.map((p, i) => ({ q: p[1] + ". ", counts: o([2, 6 + i * 2, 24, 50, 38 - i * 4]) })).concat({ q: "1. ", counts: { "1년 미만": 21, "1년 이상 3년 미만": 38, "3년 이상 5년 미만": 29, "5년 이상 10년 미만": 20, "10년 이상": 12 } }, { q: "4. ", answered: 120, counts: cnt(11) }) } }; }
+if (DEMO) { const o = a => ({ 1: a[0], 2: a[1], 3: a[2], 4: a[3], 5: a[4] }), cnt = k => Object.fromEntries(HARD.map((h, i) => [h, 6 + (i * k) % 29])); D.dash = { support: { count: 60, items: PAIR.map((p, i) => ({ q: p[0] + ". ", counts: o([[6, 14, 20, 14, 6], [12, 20, 16, 9, 3], [3, 8, 18, 22, 9], [18, 20, 12, 7, 3], [4, 9, 20, 19, 8], [2, 6, 17, 24, 11]][i]) })).concat({ q: "1. ", counts: { "1년 미만": 8, "1년 이상 3년 미만": 17, "3년 이상 5년 미만": 14, "5년 이상 10년 미만": 12, "10년 이상": 9 } }, { q: "22. ", answered: 60, counts: cnt(7) }) }, rm: { count: 120, items: PAIR.map((p, i) => ({ q: p[1] + ". ", counts: o([2, 6 + i * 2, 24, 50, 38 - i * 4]) })).concat({ q: "1. ", counts: { "1년 미만": 21, "1년 이상 3년 미만": 38, "3년 이상 5년 미만": 29, "5년 이상 10년 미만": 20, "10년 이상": 12 } }, { q: "3. ", answered: 120, counts: cnt(11) }) } }; }
 const find = (f, n) => D.dash && D.dash[f].items.find(x => x.q.startsWith(n) && !/[\d-]/.test(x.q[n.length] || " "));
 const avg = x => { let s = 0, n = 0; Object.entries(x.counts).forEach(([k, c]) => { if (+k) { s += k * c; n += c; } }); return n ? s / n : null; };
 const LG = `<div class="lg"><span style="--c:var(--or)"><i></i>업무지원</span><span style="--c:var(--na)"><i></i>설계사</span></div>`;
@@ -209,12 +209,12 @@ function dots() {
   return `<div class="split" style="height:100%;grid-template-columns:440px 1fr"><div><div class="eb">서로를 보는 눈</div><h2 style="font-size:52px">서로 생각이<br>가장 다른 곳</h2>${call("var(--or)", "가장 큰 차이", l[0])}${call("var(--so)", "가장 비슷한 생각", z)}<p class="mu" style="margin-top:22px;font-size:26px">5점 만점 평균<br>차이가 큰 순서</p></div><div>${LG}<div class="v18 sc18"><span></span><div><span>1 전혀 아니다</span><span>3 보통</span><span>매우 그렇다 5</span></div><span>차이</span></div><div class="cmp">` + l.map((o, i) => { const near = Math.abs(o.u - o.v) < .35, f = near ? (o.u <= o.v ? [-26, 26] : [26, -26]) : [0, 0]; return `<div class="r v18${i ? "" : " top"}"><span>${o.t}</span><div class="dot"><s style="left:${x(Math.min(o.u, o.v))}%;width:${Math.abs(x(o.u) - x(o.v))}%"></s><i style="--c:var(--or);left:${x(o.u)}%"></i><i style="--c:var(--na);left:${x(o.v)}%${o.d ? "" : ";clip-path:inset(0 0 0 50%)"}"></i><b style="--t:var(--oi);left:${x(o.u)}%;margin-left:${f[0]}px">${o.u.toFixed(1)}</b><b style="--t:var(--na);left:${x(o.v)}%;margin-left:${f[1]}px">${o.v.toFixed(1)}</b></div><b>${o.d.toFixed(1)}</b></div>`; }).join("") + `</div></div></div>`;
 }
 function hardHead() {
-  const a = find("support", "23"), b = find("rm", "4"); if (!both() || !a || !b) return `<h2 style="font-size:56px">함께 일할 때<br>무엇이<br>어려울까요?</h2>`;
+  const a = find("support", "22"), b = find("rm", "3"); if (!both() || !a || !b) return `<h2 style="font-size:56px">함께 일할 때<br>무엇이<br>어려울까요?</h2>`;
   const t = o => HARD.slice().sort((x, y) => (o.counts[y] || 0) - (o.counts[x] || 0))[0].replace(/\(.*\)/, "");
   return `<h2 style="font-size:52px">서로 가장 많이<br>꼽은 고민</h2>${[["업무지원", t(a), "--or"], ["설계사", t(b), "--na"]].map(x => `<div style="border-left:10px solid var(${x[2]});padding-left:20px;margin-top:22px"><small style="font-size:24px;font-weight:700" class="mu">${x[0]} 1위</small><h3 style="font-size:32px">${x[1]}</h3></div>`).join("")}`;
 }
 function hard() {
-  const a = find("support", "23"), b = find("rm", "4"); if (!both() || !a || !b) return WAIT;
+  const a = find("support", "22"), b = find("rm", "3"); if (!both() || !a || !b) return WAIT;
   const p = (o, h) => o.answered ? (o.counts[h] || 0) / o.answered * 100 : 0;
   const l = HARD.map(h => [h, p(a, h), p(b, h)]).sort((x, y) => y[1] + y[2] - x[1] - x[2]).slice(0, 7), mx = Math.max(1, ...l.flatMap(x => [x[1], x[2]]));
   return LG + `<div class="cmp bars" style="gap:16px;margin-top:16px">` + l.map(r => `<div class="r"><span>${r[0]}</span><div><p style="--c:var(--or)"><i style="width:${r[1] / mx * 88}%"></i>${Math.round(r[1])}%</p><p style="--c:var(--na)"><i style="width:${r[2] / mx * 88}%"></i>${Math.round(r[2])}%</p></div></div>`).join("") + `</div>`;

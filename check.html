@@ -41,8 +41,9 @@ const hk = (location.hash.match(/k=([\w-]+)/) || [])[1]; if (hk) { store("screen
 add("타임테이블(안)", "해당부서와 함께 고치는 페이지", "timetable.html");
 const team = add("조 배치 · 객실(안)", "운영자 링크로 한 번 열면 바로 보임", "teams.html"), key = store("rosterKey") || store("screenKey");
 if (key) apiGet({ type: "roster", key }).then(r => { if (!r.ok) return; const on = r.items.filter(p => p.참석 === "O"), n = k => on.filter(p => p.kind === k).length; team.textContent = `참여자 ${n("참여자")}명 · 참관자 ${n("참관자")}명 · ${new Set(on.map(p => p.방).filter(Boolean)).size}실`; }).catch(() => {});
+const t0 = Date.parse("2027-01-04T00:00:00+09:00"), svy = Date.now() < t0 ? "시험용 · 1/4(월)부터 실제 설문" : "1/4(월) ~ 1/7(목)";
 add("사전 설문 응답 대시보드", "업무지원과 RM(설계사) 응답 현황", "dashboard.html");
-add("사전 설문 · 업무지원", "시험용 · 1/4(월) 시작", "survey/"); add("사전 설문 · RM(설계사)", "시험용 · 1/4(월) 시작", "survey/rm.html"); add("진행 화면", "보코 LED 4:1 화면", "screen.html"); add("조별 사진 올리기", "1/23(토) 현장에서 기록 담당이 사용", "photo.html"); add("만족도 조사", "문항 확정 후 제작");
+add("사전 설문 · 업무지원", svy, "survey/"); add("사전 설문 · RM(설계사)", svy, "survey/rm.html"); add("진행 화면", "보코 LED 4:1 화면", "screen.html"); add("조별 사진 올리기", "1/23(토) 현장에서 기록 담당이 사용", "photo.html"); add("만족도 조사", "문항 확정 후 제작");
 const STEPS = [["연결", "시트의 저장 코드가 응답하는지"], ["사전 설문 저장", "업무지원, RM(설계사) 테스트 응답 1건씩"], ["조별 사진 저장", "1조로 테스트 사진 1장"], ["한줄다짐 저장", "테스트 다짐 1건"], ["만족도 저장", "테스트 응답 1건"], ["응답 읽기", "사진, 다짐, 만족도 수"], ["명단 · 대시보드 읽기", "조, 방, 본사 임직원, 설문 집계"], ["타임테이블", "읽고 고칠 수 있는지"], ["정리", "테스트 기록 지우기"]];
 $("#steps").innerHTML = STEPS.map((s, k) => `<li id="st${k}"><i>${k + 1}</i><div><b>${s[0]}</b><small>${s[1]}</small></div></li>`).join("");
 function mark(k, c, note) { const li = $("#st" + k); li.className = c; li.querySelector("i").textContent = { ok: "✓", err: "✗", run: "…" }[c] || k + 1; if (note) li.querySelector("small").textContent = note; }
